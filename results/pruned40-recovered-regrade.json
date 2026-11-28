@@ -1,0 +1,214 @@
+{
+  "original_run": "pruned40-recovered",
+  "typst": "typst 0.15.1 (9dfd3a08)",
+  "results": [
+    {
+      "prompt_key": "00405fb0c8f59ad2ebbf37ea8ab3fc77475d513b43afbd7d9eddb6e59cdaf931",
+      "extraction": "unclosed",
+      "original_grade": {
+        "compile_pass": false,
+        "rendered_nonempty": false,
+        "markdown_leak": false
+      },
+      "raw_grade": {
+        "compile_pass": false,
+        "rendered_nonempty": false,
+        "markdown_leak": false,
+        "error": "error: unclosed raw text\n   \u250c\u2500 out.typ:1:0\n   \u2502  \n 1 \u2502 \u256d ```typst\n 2 \u2502 \u2502 #set page(margin: 1.5cm)\n 3 \u2502 \u2502 #set text(font: \"New Computer Modern\", size: 10pt)\n 4 \u2502 \u2502 \n   \u00b7 \u2502\n44 \u2502 \u2502 // Legend\n45 \u2502 \u2502 #text(size: 8pt, fill: gray)[\n   \u2502 \u2570\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500^\n\n"
+      },
+      "extracted_grade": {
+        "compile_pass": false,
+        "rendered_nonempty": false,
+        "markdown_leak": false,
+        "error": "error: unclosed raw text\n   \u250c\u2500 out.typ:1:0\n   \u2502  \n 1 \u2502 \u256d ```typst\n 2 \u2502 \u2502 #set page(margin: 1.5cm)\n 3 \u2502 \u2502 #set text(font: \"New Computer Modern\", size: 10pt)\n 4 \u2502 \u2502 \n   \u00b7 \u2502\n44 \u2502 \u2502 // Legend\n45 \u2502 \u2502 #text(size: 8pt, fill: gray)[\n   \u2502 \u2570\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500^\n\n"
+      }
+    },
+    {
+      "prompt_key": "00ad091967e661edcfe155cfba9c10adebe644aa5a9d28123efd3659965dacf2",
+      "extraction": "extracted",
+      "original_grade": {
+        "compile_pass": false,
+        "rendered_nonempty": false,
+        "markdown_leak": true
+      },
+      "raw_grade": {
+        "compile_pass": false,
+        "rendered_nonempty": false,
+        "markdown_leak": true,
+        "error": "error: the character `#` is not valid in code\n  \u250c\u2500 out.typ:9:1\n  \u2502\n9 \u2502 ## Key Features\n  \u2502  ^\n  \u2502\n  = hint: the preceding hash is causing this to parse in code mode\n  = hint: try escaping the preceding hash: `\\#`\n\nwarning: no text within stars\n   \u250c\u2500 out.typ:11:2\n   \u2502\n11 \u2502 - **#sub()**: Creates subscript text\n   \u2502   ^^\n   \u2502\n   = hint: using multiple consecutive stars (e.g. **) has no additional effect\n\nwarning: no text within stars\n   \u250c\u2500 out.typ:11:10\n   \u2502\n11 \u2502 - **#sub()**: Creates subscript text\n   \u2502           ^^\n   \u2502\n   = hint: using multiple consecutive stars (e.g. **) has no additional effect\n\nwarning: no text within stars\n   \u250c\u2500 out.typ:12:2\n   \u2502\n12 \u2502 - **Basic usage**: #sub(2) produces a subscript \"2\"\n   \u2502   ^^\n   \u2502\n   = hint: using multiple consecutive stars (e.g. **) has no additional effect\n\nwarning: no text within stars\n   \u250c\u2500 out.typ:12:15\n   \u2502\n12 \u2502 - **Basic usage**: #sub(2) produces a subscript \"2\"\n   \u2502                ^^\n   \u2502\n   = hint: using multiple consecutive stars (e.g. **) has no additional effect\n\nwarning: no text within stars\n   \u250c\u2500 out.typ:13:2\n   \u2502\n13 \u2502 - **Outside math mode**: Subscripts can be used in regular text\n   \u2502   ^^\n   \u2502\n   = hint: using multiple consecutive stars (e.g. **) has no additional effect\n\nwarning: no text within stars\n   \u250c\u2500 out.typ:13:21\n   \u2502\n13 \u2502 - **Outside math mode**: Subscripts can be used in regular text\n   \u2502                      ^^\n   \u2502\n   = hint: using multiple consecutive stars (e.g. **) has no additional effect\n\nwarning: no t"
+      },
+      "extracted_grade": {
+        "compile_pass": false,
+        "rendered_nonempty": false,
+        "markdown_leak": false,
+        "error": "error: expected content, found integer\n  \u250c\u2500 out.typ:3:16\n  \u2502\n3 \u2502 This is a H#sub(2) variable.\n  \u2502                 ^\n\n"
+      }
+    },
+    {
+      "prompt_key": "00b26f53cb428c2ef0814d7e7afda96835491b30833d81ccb72fd5e376e2f117",
+      "extraction": "unclosed",
+      "original_grade": {
+        "compile_pass": false,
+        "rendered_nonempty": false,
+        "markdown_leak": false
+      },
+      "raw_grade": {
+        "compile_pass": false,
+        "rendered_nonempty": false,
+        "markdown_leak": false,
+        "error": "error: unclosed raw text\n   \u250c\u2500 out.typ:1:0\n   \u2502  \n 1 \u2502 \u256d ```typst\n 2 \u2502 \u2502 #set page(paper: \"a4\", margin: 1.5cm)\n 3 \u2502 \u2502 #set text(font: \"New Computer Modern\", size: 10pt)\n 4 \u2502 \u2502 #set par(justify: true, leading: 0.55em)\n   \u00b7 \u2502\n70 \u2502 \u2502 \n71 \u2502 \u2502 #let key-term\n   \u2502 \u2570\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500^\n\n"
+      },
+      "extracted_grade": {
+        "compile_pass": false,
+        "rendered_nonempty": false,
+        "markdown_leak": false,
+        "error": "error: unclosed raw text\n   \u250c\u2500 out.typ:1:0\n   \u2502  \n 1 \u2502 \u256d ```typst\n 2 \u2502 \u2502 #set page(paper: \"a4\", margin: 1.5cm)\n 3 \u2502 \u2502 #set text(font: \"New Computer Modern\", size: 10pt)\n 4 \u2502 \u2502 #set par(justify: true, leading: 0.55em)\n   \u00b7 \u2502\n70 \u2502 \u2502 \n71 \u2502 \u2502 #let key-term\n   \u2502 \u2570\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500^\n\n"
+      }
+    },
+    {
+      "prompt_key": "00d599fdbab90214d566fad7838cadebccdd638e1ed4a4ef426eb67feaef62ac",
+      "extraction": "unclosed",
+      "original_grade": {
+        "compile_pass": false,
+        "rendered_nonempty": false,
+        "markdown_leak": false
+      },
+      "raw_grade": {
+        "compile_pass": false,
+        "rendered_nonempty": false,
+        "markdown_leak": false,
+        "error": "error: unclosed raw text\n   \u250c\u2500 out.typ:1:0\n   \u2502  \n 1 \u2502 \u256d ```typst\n 2 \u2502 \u2502 #set page(margin: 2cm)\n 3 \u2502 \u2502 #set text(font: \"New Computer Modern\", size: 10pt)\n 4 \u2502 \u2502 #set par(justify: true, leading: 0.55em)\n   \u00b7 \u2502\n69 \u2502 \u2502       )[\n70 \u2502 \u2502         *Step 1:* Calculate\n   \u2502 \u2570\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500^\n\n"
+      },
+      "extracted_grade": {
+        "compile_pass": false,
+        "rendered_nonempty": false,
+        "markdown_leak": false,
+        "error": "error: unclosed raw text\n   \u250c\u2500 out.typ:1:0\n   \u2502  \n 1 \u2502 \u256d ```typst\n 2 \u2502 \u2502 #set page(margin: 2cm)\n 3 \u2502 \u2502 #set text(font: \"New Computer Modern\", size: 10pt)\n 4 \u2502 \u2502 #set par(justify: true, leading: 0.55em)\n   \u00b7 \u2502\n69 \u2502 \u2502       )[\n70 \u2502 \u2502         *Step 1:* Calculate\n   \u2502 \u2570\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500^\n\n"
+      }
+    },
+    {
+      "prompt_key": "0146af42812fb61843cf3ef6c4fbe4bd62ef3317683b0e3048724a7eb7978831",
+      "extraction": "unclosed",
+      "original_grade": {
+        "compile_pass": false,
+        "rendered_nonempty": false,
+        "markdown_leak": false
+      },
+      "raw_grade": {
+        "compile_pass": false,
+        "rendered_nonempty": false,
+        "markdown_leak": false,
+        "error": "error: unclosed raw text\n   \u250c\u2500 out.typ:1:0\n   \u2502  \n 1 \u2502 \u256d ```typst\n 2 \u2502 \u2502 #set page(margin: 1.5cm)\n 3 \u2502 \u2502 #set text(font: \"New Computer Modern\", size: 10pt)\n 4 \u2502 \u2502 #set par(justify: true, leading: 0.75em)\n   \u00b7 \u2502\n55 \u2502 \u2502     }\n56 \u2502 \u2502  \n   \u2502 \u2570\u2500^\n\n"
+      },
+      "extracted_grade": {
+        "compile_pass": false,
+        "rendered_nonempty": false,
+        "markdown_leak": false,
+        "error": "error: unclosed raw text\n   \u250c\u2500 out.typ:1:0\n   \u2502  \n 1 \u2502 \u256d ```typst\n 2 \u2502 \u2502 #set page(margin: 1.5cm)\n 3 \u2502 \u2502 #set text(font: \"New Computer Modern\", size: 10pt)\n 4 \u2502 \u2502 #set par(justify: true, leading: 0.75em)\n   \u00b7 \u2502\n54 \u2502 \u2502       v(0.5em)\n55 \u2502 \u2502     }\n   \u2502 \u2570\u2500\u2500\u2500\u2500\u2500^\n\n"
+      }
+    },
+    {
+      "prompt_key": "01ac89d1d5b3ddb73fcdcbda84e4b9b411a5140ebd03b3eada74d77018cc7f11",
+      "extraction": "extracted",
+      "original_grade": {
+        "compile_pass": true,
+        "rendered_nonempty": true,
+        "markdown_leak": false
+      },
+      "raw_grade": {
+        "compile_pass": true,
+        "rendered_nonempty": true,
+        "markdown_leak": false
+      },
+      "extracted_grade": {
+        "compile_pass": false,
+        "rendered_nonempty": false,
+        "markdown_leak": false,
+        "error": "error: unknown variable: to\n  \u250c\u2500 out.typ:3:9\n  \u2502\n3 \u2502 $sum(i=1 to n, i) = frac(n(n+1), 2)$\n  \u2502          ^^\n  \u2502\n  = hint: if you meant to display multiple letters as is, try adding spaces between each letter: `t o`\n  = hint: or if you meant to display this as text, try placing it in quotes: `\"to\"`\n\n"
+      }
+    },
+    {
+      "prompt_key": "01bb260c57564f4910499b92b8f2d645733927dc80f8c7b75499b34aa5c77d77",
+      "extraction": "extracted",
+      "original_grade": {
+        "compile_pass": true,
+        "rendered_nonempty": true,
+        "markdown_leak": true
+      },
+      "raw_grade": {
+        "compile_pass": true,
+        "rendered_nonempty": true,
+        "markdown_leak": true
+      },
+      "extracted_grade": {
+        "compile_pass": false,
+        "rendered_nonempty": false,
+        "markdown_leak": false,
+        "error": "error: expected comma\n   \u250c\u2500 out.typ:23:12\n   \u2502\n23 \u2502   let x = 10\n   \u2502             ^\n\nerror: expected comma\n   \u250c\u2500 out.typ:24:12\n   \u2502\n24 \u2502   let y = 20\n   \u2502             ^\n\n"
+      }
+    },
+    {
+      "prompt_key": "01d2cffd4973f2de792466c0f667847a0d20b1af83a6d086d2ea0f8388d59f95",
+      "extraction": "unclosed",
+      "original_grade": {
+        "compile_pass": false,
+        "rendered_nonempty": false,
+        "markdown_leak": false
+      },
+      "raw_grade": {
+        "compile_pass": false,
+        "rendered_nonempty": false,
+        "markdown_leak": false,
+        "error": "error: unclosed raw text\n   \u250c\u2500 out.typ:3:0\n   \u2502  \n 3 \u2502 \u256d ```typst\n 4 \u2502 \u2502 #set page(margin: 2cm)\n 5 \u2502 \u2502 #set text(font: \"New Computer Modern\", size: 11pt)\n 6 \u2502 \u2502 #set par(justify: true, leading: 0.75em)\n   \u00b7 \u2502\n52 \u2502 \u2502   [Analyze #var(data) using #var(method)], [Technical], [Analyze sales data using statistical],\n53 \u2502 \u2502   [Generate #\n   \u2502 \u2570\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500^\n\n"
+      },
+      "extracted_grade": {
+        "compile_pass": false,
+        "rendered_nonempty": false,
+        "markdown_leak": false,
+        "error": "error: unclosed raw text\n   \u250c\u2500 out.typ:3:0\n   \u2502  \n 3 \u2502 \u256d ```typst\n 4 \u2502 \u2502 #set page(margin: 2cm)\n 5 \u2502 \u2502 #set text(font: \"New Computer Modern\", size: 11pt)\n 6 \u2502 \u2502 #set par(justify: true, leading: 0.75em)\n   \u00b7 \u2502\n52 \u2502 \u2502   [Analyze #var(data) using #var(method)], [Technical], [Analyze sales data using statistical],\n53 \u2502 \u2502   [Generate #\n   \u2502 \u2570\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500^\n\n"
+      }
+    },
+    {
+      "prompt_key": "021c2bb68b11ca172712b2c4f22f1f141490a71a46a1b1210a3fa6cb43c6e817",
+      "extraction": "unclosed",
+      "original_grade": {
+        "compile_pass": false,
+        "rendered_nonempty": false,
+        "markdown_leak": false
+      },
+      "raw_grade": {
+        "compile_pass": false,
+        "rendered_nonempty": false,
+        "markdown_leak": false,
+        "error": "error: unclosed raw text\n   \u250c\u2500 out.typ:1:0\n   \u2502  \n 1 \u2502 \u256d ```typst\n 2 \u2502 \u2502 #set page(\n 3 \u2502 \u2502   paper: \"15cm*20cm\",\n 4 \u2502 \u2502   margin: 1cm,\n   \u00b7 \u2502\n39 \u2502 \u2502 #let ingredient-item(text) = {\n40 \u2502 \u2502   #text(size: 9pt)[\u2022 #text(fill: rgb(\"#666\"))[#text(size: 9pt)[#text(fill: rgb(\"#333\"))[#text(size: 9pt, weight: \"bold\")[#text(fill: rgb(\"#333\"))[#text(size: 9pt)[#text(fill: rgb(\"#333\"))[#text(size: 9pt)[#text(fill: rgb(\"#333\"))[#text(size: 9pt)[#text(fill: rgb(\"#333\"))[#text(size: 9pt)[#text(fill: rgb(\"#333\"))[#text(size: 9pt)[#text(fill: rgb(\"#333\"))[#text(size: 9pt)[#text(fill: rgb(\"#333\"))[#text(size: 9pt)[#text(fill: rgb(\"#333\"))[#text(size: 9pt)[#text(fill: rgb(\"#333\"))[#text(size: 9pt)[#text(fill: rgb(\"#3\n   \u2502 \u2570\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500^\n\n"
+      },
+      "extracted_grade": {
+        "compile_pass": false,
+        "rendered_nonempty": false,
+        "markdown_leak": false,
+        "error": "error: unclosed raw text\n   \u250c\u2500 out.typ:1:0\n   \u2502  \n 1 \u2502 \u256d ```typst\n 2 \u2502 \u2502 #set page(\n 3 \u2502 \u2502   paper: \"15cm*20cm\",\n 4 \u2502 \u2502   margin: 1cm,\n   \u00b7 \u2502\n39 \u2502 \u2502 #let ingredient-item(text) = {\n40 \u2502 \u2502   #text(size: 9pt)[\u2022 #text(fill: rgb(\"#666\"))[#text(size: 9pt)[#text(fill: rgb(\"#333\"))[#text(size: 9pt, weight: \"bold\")[#text(fill: rgb(\"#333\"))[#text(size: 9pt)[#text(fill: rgb(\"#333\"))[#text(size: 9pt)[#text(fill: rgb(\"#333\"))[#text(size: 9pt)[#text(fill: rgb(\"#333\"))[#text(size: 9pt)[#text(fill: rgb(\"#333\"))[#text(size: 9pt)[#text(fill: rgb(\"#333\"))[#text(size: 9pt)[#text(fill: rgb(\"#333\"))[#text(size: 9pt)[#text(fill: rgb(\"#333\"))[#text(size: 9pt)[#text(fill: rgb(\"#333\"))[#text(size: 9pt)[#text(fill: rgb(\"#3\n   \u2502 \u2570\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500^\n\n"
+      }
+    },
+    {
+      "prompt_key": "027707ad4cbc3ba9b88c051ef1146db86d613fe74b375d67901df87e458aefd7",
+      "extraction": "unclosed",
+      "original_grade": {
+        "compile_pass": false,
+        "rendered_nonempty": false,
+        "markdown_leak": false
+      },
+      "raw_grade": {
+        "compile_pass": false,
+        "rendered_nonempty": false,
+        "markdown_leak": false,
+        "error": "error: unclosed raw text\n   \u250c\u2500 out.typ:1:0\n   \u2502  \n 1 \u2502 \u256d ```typst\n 2 \u2502 \u2502 #set page(margin: 1.5cm)\n 3 \u2502 \u2502 #set text(font: \"New Computer Modern\", size: 10pt)\n 4 \u2502 \u2502 \n   \u00b7 \u2502\n50 \u2502 \u2502   [git remote fetch], [Fetch remote], [git remote fetch upstream],\n51 \u2502 \u2502   [git remote\n   \u2502 \u2570\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500^\n\n"
+      },
+      "extracted_grade": {
+        "compile_pass": false,
+        "rendered_nonempty": false,
+        "markdown_leak": false,
+        "error": "error: unclosed raw text\n   \u250c\u2500 out.typ:1:0\n   \u2502  \n 1 \u2502 \u256d ```typst\n 2 \u2502 \u2502 #set page(margin: 1.5cm)\n 3 \u2502 \u2502 #set text(font: \"New Computer Modern\", size: 10pt)\n 4 \u2502 \u2502 \n   \u00b7 \u2502\n50 \u2502 \u2502   [git remote fetch], [Fetch remote], [git remote fetch upstream],\n51 \u2502 \u2502   [git remote\n   \u2502 \u2570\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500^\n\n"
+      }
+    }
+  ]
+}

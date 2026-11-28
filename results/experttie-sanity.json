@@ -1,0 +1,245 @@
+{
+  "model": "/artifacts/qwen36-pruned-base",
+  "revision": "eb34b7907a0ebfe1a8601cf33d235ee5490e8d52",
+  "prompt_keys": [
+    "00405fb0c8f59ad2ebbf37ea8ab3fc77475d513b43afbd7d9eddb6e59cdaf931",
+    "00ad091967e661edcfe155cfba9c10adebe644aa5a9d28123efd3659965dacf2",
+    "00b26f53cb428c2ef0814d7e7afda96835491b30833d81ccb72fd5e376e2f117",
+    "00d599fdbab90214d566fad7838cadebccdd638e1ed4a4ef426eb67feaef62ac",
+    "0146af42812fb61843cf3ef6c4fbe4bd62ef3317683b0e3048724a7eb7978831"
+  ],
+  "freq40_loss": 1.3285190016237747,
+  "freq40_self_routing_fraction": 1.0,
+  "trials": [
+    {
+      "bias": -2.0,
+      "loss": 1.404833884382358,
+      "delta": 0.07631488275858334,
+      "scope": "clean-v1 teacher-forced prompt and reference tokens",
+      "blocks": [
+        {
+          "block": 1,
+          "sibling_assignments": 8115,
+          "assignments": 98496,
+          "borrowing_rate": 0.08238913255360623
+        },
+        {
+          "block": 2,
+          "sibling_assignments": 11803,
+          "assignments": 98496,
+          "borrowing_rate": 0.11983227745289149
+        },
+        {
+          "block": 3,
+          "sibling_assignments": 6342,
+          "assignments": 98496,
+          "borrowing_rate": 0.06438840155945419
+        },
+        {
+          "block": 4,
+          "sibling_assignments": 6060,
+          "assignments": 98496,
+          "borrowing_rate": 0.06152534113060429
+        },
+        {
+          "block": 5,
+          "sibling_assignments": 7847,
+          "assignments": 98496,
+          "borrowing_rate": 0.07966820987654322
+        },
+        {
+          "block": 6,
+          "sibling_assignments": 7239,
+          "assignments": 98496,
+          "borrowing_rate": 0.07349537037037036
+        },
+        {
+          "block": 7,
+          "sibling_assignments": 6150,
+          "assignments": 98496,
+          "borrowing_rate": 0.062439083820662766
+        },
+        {
+          "block": 8,
+          "sibling_assignments": 11284,
+          "assignments": 98496,
+          "borrowing_rate": 0.11456302794022093
+        }
+      ],
+      "self_routing_fraction": 0.9177123944119558
+    },
+    {
+      "bias": -3.0,
+      "loss": 1.3445293914363237,
+      "delta": 0.016010389812548986,
+      "scope": "clean-v1 teacher-forced prompt and reference tokens",
+      "blocks": [
+        {
+          "block": 1,
+          "sibling_assignments": 840,
+          "assignments": 98496,
+          "borrowing_rate": 0.008528265107212475
+        },
+        {
+          "block": 2,
+          "sibling_assignments": 1478,
+          "assignments": 98496,
+          "borrowing_rate": 0.015005685510071474
+        },
+        {
+          "block": 3,
+          "sibling_assignments": 376,
+          "assignments": 98496,
+          "borrowing_rate": 0.003817413905133203
+        },
+        {
+          "block": 4,
+          "sibling_assignments": 343,
+          "assignments": 98496,
+          "borrowing_rate": 0.0034823749187784274
+        },
+        {
+          "block": 5,
+          "sibling_assignments": 626,
+          "assignments": 98496,
+          "borrowing_rate": 0.006355588044184535
+        },
+        {
+          "block": 6,
+          "sibling_assignments": 519,
+          "assignments": 98496,
+          "borrowing_rate": 0.005269249512670565
+        },
+        {
+          "block": 7,
+          "sibling_assignments": 245,
+          "assignments": 98496,
+          "borrowing_rate": 0.0024874106562703053
+        },
+        {
+          "block": 8,
+          "sibling_assignments": 809,
+          "assignments": 98496,
+          "borrowing_rate": 0.008213531513970111
+        }
+      ],
+      "self_routing_fraction": 0.9933550601039636
+    },
+    {
+      "bias": -1.5,
+      "loss": 1.53983959028407,
+      "delta": 0.21132058866029535,
+      "scope": "clean-v1 teacher-forced prompt and reference tokens",
+      "blocks": [
+        {
+          "block": 1,
+          "sibling_assignments": 20222,
+          "assignments": 98496,
+          "borrowing_rate": 0.20530782975958414
+        },
+        {
+          "block": 2,
+          "sibling_assignments": 24815,
+          "assignments": 98496,
+          "borrowing_rate": 0.25193916504223524
+        },
+        {
+          "block": 3,
+          "sibling_assignments": 16747,
+          "assignments": 98496,
+          "borrowing_rate": 0.17002720922677064
+        },
+        {
+          "block": 4,
+          "sibling_assignments": 16629,
+          "assignments": 98496,
+          "borrowing_rate": 0.1688291910331384
+        },
+        {
+          "block": 5,
+          "sibling_assignments": 19750,
+          "assignments": 98496,
+          "borrowing_rate": 0.20051575698505522
+        },
+        {
+          "block": 6,
+          "sibling_assignments": 18702,
+          "assignments": 98496,
+          "borrowing_rate": 0.18987573099415206
+        },
+        {
+          "block": 7,
+          "sibling_assignments": 17692,
+          "assignments": 98496,
+          "borrowing_rate": 0.17962150747238467
+        },
+        {
+          "block": 8,
+          "sibling_assignments": 26809,
+          "assignments": 98496,
+          "borrowing_rate": 0.27218364197530864
+        }
+      ],
+      "self_routing_fraction": 0.7952124959389214
+    },
+    {
+      "bias": -2.5,
+      "loss": 1.3497585494854158,
+      "delta": 0.021239547861641173,
+      "scope": "clean-v1 teacher-forced prompt and reference tokens",
+      "blocks": [
+        {
+          "block": 1,
+          "sibling_assignments": 2754,
+          "assignments": 98496,
+          "borrowing_rate": 0.027960526315789474
+        },
+        {
+          "block": 2,
+          "sibling_assignments": 4727,
+          "assignments": 98496,
+          "borrowing_rate": 0.04799179662118259
+        },
+        {
+          "block": 3,
+          "sibling_assignments": 1904,
+          "assignments": 98496,
+          "borrowing_rate": 0.019330734243014944
+        },
+        {
+          "block": 4,
+          "sibling_assignments": 1639,
+          "assignments": 98496,
+          "borrowing_rate": 0.016640269655620533
+        },
+        {
+          "block": 5,
+          "sibling_assignments": 2413,
+          "assignments": 98496,
+          "borrowing_rate": 0.024498456790123458
+        },
+        {
+          "block": 6,
+          "sibling_assignments": 2233,
+          "assignments": 98496,
+          "borrowing_rate": 0.0226709714100065
+        },
+        {
+          "block": 7,
+          "sibling_assignments": 1363,
+          "assignments": 98496,
+          "borrowing_rate": 0.013838125406107862
+        },
+        {
+          "block": 8,
+          "sibling_assignments": 3494,
+          "assignments": 98496,
+          "borrowing_rate": 0.035473521767381416
+        }
+      ],
+      "self_routing_fraction": 0.9739494497238467
+    }
+  ],
+  "selected_bias": -2.5,
+  "stage3_parameters": 7471695488
+}

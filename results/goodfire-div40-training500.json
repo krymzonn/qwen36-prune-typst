@@ -1,0 +1,18 @@
+{
+  "model": "/artifacts/qwen36-goodfire-div40",
+  "output": "/artifacts/goodfire-div40-recovery-500",
+  "max_length": 384,
+  "max_steps": 500,
+  "accumulation": 4,
+  "dataset": "AlvaroCentellas/typst-instruct",
+  "revision": "eb34b7907a0ebfe1a8601cf33d235ee5490e8d52",
+  "eligible_rows": 767,
+  "trainable_parameters": 11386880,
+  "peak_gpu_bytes_allocated": 15370633728,
+  "train_runtime": 4133.4489,
+  "train_samples_per_second": 0.484,
+  "train_steps_per_second": 0.121,
+  "total_flos": 2.953724566422067e+16,
+  "train_loss": 0.8283440551161766,
+  "epoch": 2.604954367666232
+}

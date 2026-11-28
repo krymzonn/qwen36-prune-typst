@@ -1,0 +1,8 @@
+/artifacts/
+/logs/
+.~lock.*#
+*.safetensors
+*.bin
+*.pt
+*.pdf
+__pycache__/

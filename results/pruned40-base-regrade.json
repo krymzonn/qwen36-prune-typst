@@ -1,0 +1,211 @@
+{
+  "original_run": "pruned40-base",
+  "typst": "typst 0.15.1 (9dfd3a08)",
+  "results": [
+    {
+      "prompt_key": "00405fb0c8f59ad2ebbf37ea8ab3fc77475d513b43afbd7d9eddb6e59cdaf931",
+      "extraction": "unclosed",
+      "original_grade": {
+        "compile_pass": false,
+        "rendered_nonempty": false,
+        "markdown_leak": false
+      },
+      "raw_grade": {
+        "compile_pass": false,
+        "rendered_nonempty": false,
+        "markdown_leak": false,
+        "error": "error: unclosed raw text\n   \u250c\u2500 out.typ:1:0\n   \u2502  \n 1 \u2502 \u256d ```typst\n 2 \u2502 \u2502 // Define status-icon function\n 3 \u2502 \u2502 fn status-icon(status) {\n 4 \u2502 \u2502   if status == \"done\" {\n   \u00b7 \u2502\n82 \u2502 \u2502     cell \"Delta\"\n83 \u2502 \u2502 \n   \u2502 \u2570^\n\n"
+      },
+      "extracted_grade": {
+        "compile_pass": false,
+        "rendered_nonempty": false,
+        "markdown_leak": false,
+        "error": "error: unclosed raw text\n   \u250c\u2500 out.typ:1:0\n   \u2502  \n 1 \u2502 \u256d ```typst\n 2 \u2502 \u2502 // Define status-icon function\n 3 \u2502 \u2502 fn status-icon(status) {\n 4 \u2502 \u2502   if status == \"done\" {\n   \u00b7 \u2502\n81 \u2502 \u2502     cell \"Frontend\"\n82 \u2502 \u2502     cell \"Delta\"\n   \u2502 \u2570\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500^\n\n"
+      }
+    },
+    {
+      "prompt_key": "00ad091967e661edcfe155cfba9c10adebe644aa5a9d28123efd3659965dacf2",
+      "extraction": "unchanged",
+      "original_grade": {
+        "compile_pass": false,
+        "rendered_nonempty": false,
+        "markdown_leak": false
+      },
+      "raw_grade": {
+        "compile_pass": false,
+        "rendered_nonempty": false,
+        "markdown_leak": false,
+        "error": "error: expected content, found integer\n  \u250c\u2500 out.typ:1:6\n  \u2502\n1 \u2502 H#sub(2)\n  \u2502       ^\n\n"
+      },
+      "extracted_grade": {
+        "compile_pass": false,
+        "rendered_nonempty": false,
+        "markdown_leak": false,
+        "error": "error: expected content, found integer\n  \u250c\u2500 out.typ:1:6\n  \u2502\n1 \u2502 H#sub(2)\n  \u2502       ^\n\n"
+      }
+    },
+    {
+      "prompt_key": "00b26f53cb428c2ef0814d7e7afda96835491b30833d81ccb72fd5e376e2f117",
+      "extraction": "unchanged",
+      "original_grade": {
+        "compile_pass": true,
+        "rendered_nonempty": false,
+        "markdown_leak": false
+      },
+      "raw_grade": {
+        "compile_pass": true,
+        "rendered_nonempty": false,
+        "markdown_leak": false
+      },
+      "extracted_grade": {
+        "compile_pass": true,
+        "rendered_nonempty": false,
+        "markdown_leak": false
+      }
+    },
+    {
+      "prompt_key": "00d599fdbab90214d566fad7838cadebccdd638e1ed4a4ef426eb67feaef62ac",
+      "extraction": "unchanged",
+      "original_grade": {
+        "compile_pass": false,
+        "rendered_nonempty": false,
+        "markdown_leak": true
+      },
+      "raw_grade": {
+        "compile_pass": false,
+        "rendered_nonempty": false,
+        "markdown_leak": true,
+        "error": "error: expected expression\n  \u250c\u2500 out.typ:1:1\n  \u2502\n1 \u2502 # ReAct Prompting Framework\n  \u2502  ^\n\nerror: the character `#` is not valid in code\n  \u250c\u2500 out.typ:5:1\n  \u2502\n5 \u2502 ## Reasoning\n  \u2502  ^\n  \u2502\n  = hint: the preceding hash is causing this to parse in code mode\n  = hint: try escaping the preceding hash: `\\#`\n\nwarning: no text within stars\n  \u250c\u2500 out.typ:3:4\n  \u2502\n3 \u2502 The **ReAct** framework is a combination of **Reasoning** and **Acting** prompting techniques.\n  \u2502     ^^\n  \u2502\n  = hint: using multiple consecutive stars (e.g. **) has no additional effect\n\nwarning: no text within stars\n  \u250c\u2500 out.typ:3:11\n  \u2502\n3 \u2502 The **ReAct** framework is a combination of **Reasoning** and **Acting** prompting techniques.\n  \u2502            ^^\n  \u2502\n  = hint: using multiple consecutive stars (e.g. **) has no additional effect\n\nwarning: no text within stars\n  \u250c\u2500 out.typ:3:44\n  \u2502\n3 \u2502 The **ReAct** framework is a combination of **Reasoning** and **Acting** prompting techniques.\n  \u2502                                             ^^\n  \u2502\n  = hint: using multiple consecutive stars (e.g. **) has no additional effect\n\nwarning: no text within stars\n  \u250c\u2500 out.typ:3:55\n  \u2502\n3 \u2502 The **ReAct** framework is a combination of **Reasoning** and **Acting** prompting techniques.\n  \u2502                                                        ^^\n  \u2502\n  = hint: using multiple consecutive stars (e.g. **) has no additional effect\n\nwarning: no text within stars\n  \u250c\u2500 out.typ:3:62\n  \u2502\n3 \u2502 The **ReAct** framework is a combination of **Reasoning** and **Acti"
+      },
+      "extracted_grade": {
+        "compile_pass": false,
+        "rendered_nonempty": false,
+        "markdown_leak": true,
+        "error": "error: expected expression\n  \u250c\u2500 out.typ:1:1\n  \u2502\n1 \u2502 # ReAct Prompting Framework\n  \u2502  ^\n\nerror: the character `#` is not valid in code\n  \u250c\u2500 out.typ:5:1\n  \u2502\n5 \u2502 ## Reasoning\n  \u2502  ^\n  \u2502\n  = hint: the preceding hash is causing this to parse in code mode\n  = hint: try escaping the preceding hash: `\\#`\n\nwarning: no text within stars\n  \u250c\u2500 out.typ:3:4\n  \u2502\n3 \u2502 The **ReAct** framework is a combination of **Reasoning** and **Acting** prompting techniques.\n  \u2502     ^^\n  \u2502\n  = hint: using multiple consecutive stars (e.g. **) has no additional effect\n\nwarning: no text within stars\n  \u250c\u2500 out.typ:3:11\n  \u2502\n3 \u2502 The **ReAct** framework is a combination of **Reasoning** and **Acting** prompting techniques.\n  \u2502            ^^\n  \u2502\n  = hint: using multiple consecutive stars (e.g. **) has no additional effect\n\nwarning: no text within stars\n  \u250c\u2500 out.typ:3:44\n  \u2502\n3 \u2502 The **ReAct** framework is a combination of **Reasoning** and **Acting** prompting techniques.\n  \u2502                                             ^^\n  \u2502\n  = hint: using multiple consecutive stars (e.g. **) has no additional effect\n\nwarning: no text within stars\n  \u250c\u2500 out.typ:3:55\n  \u2502\n3 \u2502 The **ReAct** framework is a combination of **Reasoning** and **Acting** prompting techniques.\n  \u2502                                                        ^^\n  \u2502\n  = hint: using multiple consecutive stars (e.g. **) has no additional effect\n\nwarning: no text within stars\n  \u250c\u2500 out.typ:3:62\n  \u2502\n3 \u2502 The **ReAct** framework is a combination of **Reasoning** and **Acti"
+      }
+    },
+    {
+      "prompt_key": "0146af42812fb61843cf3ef6c4fbe4bd62ef3317683b0e3048724a7eb7978831",
+      "extraction": "unclosed",
+      "original_grade": {
+        "compile_pass": false,
+        "rendered_nonempty": false,
+        "markdown_leak": false
+      },
+      "raw_grade": {
+        "compile_pass": false,
+        "rendered_nonempty": false,
+        "markdown_leak": false,
+        "error": "error: unclosed raw text\n    \u250c\u2500 out.typ:1:0\n    \u2502  \n  1 \u2502 \u256d ```typst\n  2 \u2502 \u2502 @page-layout {\n  3 \u2502 \u2502   columns: 2;\n  4 \u2502 \u2502   column-gap: 1em;\n    \u00b7 \u2502\n 99 \u2502 \u2502   @header-style;\n100 \u2502 \u2502   background-color:\n    \u2502 \u2570\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500^\n\n"
+      },
+      "extracted_grade": {
+        "compile_pass": false,
+        "rendered_nonempty": false,
+        "markdown_leak": false,
+        "error": "error: unclosed raw text\n    \u250c\u2500 out.typ:1:0\n    \u2502  \n  1 \u2502 \u256d ```typst\n  2 \u2502 \u2502 @page-layout {\n  3 \u2502 \u2502   columns: 2;\n  4 \u2502 \u2502   column-gap: 1em;\n    \u00b7 \u2502\n 99 \u2502 \u2502   @header-style;\n100 \u2502 \u2502   background-color:\n    \u2502 \u2570\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500^\n\n"
+      }
+    },
+    {
+      "prompt_key": "01ac89d1d5b3ddb73fcdcbda84e4b9b411a5140ebd03b3eada74d77018cc7f11",
+      "extraction": "unchanged",
+      "original_grade": {
+        "compile_pass": false,
+        "rendered_nonempty": false,
+        "markdown_leak": false
+      },
+      "raw_grade": {
+        "compile_pass": false,
+        "rendered_nonempty": false,
+        "markdown_leak": false,
+        "error": "error: unclosed delimiter\n  \u250c\u2500 out.typ:3:13\n  \u2502\n3 \u2502 $$\\sum\\limits_{i=1}^{n} i = \\frac{n(n+1)}{2}$$\n  \u2502              ^\n\n"
+      },
+      "extracted_grade": {
+        "compile_pass": false,
+        "rendered_nonempty": false,
+        "markdown_leak": false,
+        "error": "error: unclosed delimiter\n  \u250c\u2500 out.typ:3:13\n  \u2502\n3 \u2502 $$\\sum\\limits_{i=1}^{n} i = \\frac{n(n+1)}{2}$$\n  \u2502              ^\n\n"
+      }
+    },
+    {
+      "prompt_key": "01bb260c57564f4910499b92b8f2d645733927dc80f8c7b75499b34aa5c77d77",
+      "extraction": "extracted",
+      "original_grade": {
+        "compile_pass": false,
+        "rendered_nonempty": false,
+        "markdown_leak": false
+      },
+      "raw_grade": {
+        "compile_pass": true,
+        "rendered_nonempty": true,
+        "markdown_leak": false
+      },
+      "extracted_grade": {
+        "compile_pass": false,
+        "rendered_nonempty": false,
+        "markdown_leak": false,
+        "error": "error: unclosed label\n  \u250c\u2500 out.typ:9:27\n  \u2502\n9 \u2502                 result += \"<span class='comment'>\" + current_char;\n  \u2502                            ^^^^^\n\nerror: unclosed delimiter\n   \u250c\u2500 out.typ:14:27\n   \u2502\n14 \u2502         } else if char == \"*\" && in_comment {\n   \u2502                            ^\n\nerror: unclosed label\n   \u250c\u2500 out.typ:26:19\n   \u2502\n26 \u2502         result += \"<span class='comment'>\" + current_char;\n   \u2502                    ^^^^^\n\n"
+      }
+    },
+    {
+      "prompt_key": "01d2cffd4973f2de792466c0f667847a0d20b1af83a6d086d2ea0f8388d59f95",
+      "extraction": "unchanged",
+      "original_grade": {
+        "compile_pass": false,
+        "rendered_nonempty": false,
+        "markdown_leak": true
+      },
+      "raw_grade": {
+        "compile_pass": false,
+        "rendered_nonempty": false,
+        "markdown_leak": true,
+        "error": "error: expected expression\n  \u250c\u2500 out.typ:1:1\n  \u2502\n1 \u2502 # Prompt Templates\n  \u2502  ^\n\nerror: the character `#` is not valid in code\n  \u250c\u2500 out.typ:3:1\n  \u2502\n3 \u2502 ## Overview\n  \u2502  ^\n  \u2502\n  = hint: the preceding hash is causing this to parse in code mode\n  = hint: try escaping the preceding hash: `\\#`\n\nerror: the character `#` is not valid in code\n  \u250c\u2500 out.typ:7:1\n  \u2502\n7 \u2502 ## Variable Highlight\n  \u2502  ^\n  \u2502\n  = hint: the preceding hash is causing this to parse in code mode\n  = hint: try escaping the preceding hash: `\\#`\n\nerror: the character `#` is not valid in code\n   \u250c\u2500 out.typ:11:1\n   \u2502\n11 \u2502 ## Common Template Patterns\n   \u2502  ^\n   \u2502\n   = hint: the preceding hash is causing this to parse in code mode\n   = hint: try escaping the preceding hash: `\\#`\n\nerror: the character `#` is not valid in code\n   \u250c\u2500 out.typ:19:1\n   \u2502\n19 \u2502 ## Best Practices\n   \u2502  ^\n   \u2502\n   = hint: the preceding hash is causing this to parse in code mode\n   = hint: try escaping the preceding hash: `\\#`\n\nerror: the character `#` is not valid in code\n   \u250c\u2500 out.typ:27:1\n   \u2502\n27 \u2502 ## Do/Aavoid Comparison\n   \u2502  ^\n   \u2502\n   = hint: the preceding hash is causing this to parse in code mode\n   = hint: try escaping the preceding hash: `\\#`\n\n"
+      },
+      "extracted_grade": {
+        "compile_pass": false,
+        "rendered_nonempty": false,
+        "markdown_leak": true,
+        "error": "error: expected expression\n  \u250c\u2500 out.typ:1:1\n  \u2502\n1 \u2502 # Prompt Templates\n  \u2502  ^\n\nerror: the character `#` is not valid in code\n  \u250c\u2500 out.typ:3:1\n  \u2502\n3 \u2502 ## Overview\n  \u2502  ^\n  \u2502\n  = hint: the preceding hash is causing this to parse in code mode\n  = hint: try escaping the preceding hash: `\\#`\n\nerror: the character `#` is not valid in code\n  \u250c\u2500 out.typ:7:1\n  \u2502\n7 \u2502 ## Variable Highlight\n  \u2502  ^\n  \u2502\n  = hint: the preceding hash is causing this to parse in code mode\n  = hint: try escaping the preceding hash: `\\#`\n\nerror: the character `#` is not valid in code\n   \u250c\u2500 out.typ:11:1\n   \u2502\n11 \u2502 ## Common Template Patterns\n   \u2502  ^\n   \u2502\n   = hint: the preceding hash is causing this to parse in code mode\n   = hint: try escaping the preceding hash: `\\#`\n\nerror: the character `#` is not valid in code\n   \u250c\u2500 out.typ:19:1\n   \u2502\n19 \u2502 ## Best Practices\n   \u2502  ^\n   \u2502\n   = hint: the preceding hash is causing this to parse in code mode\n   = hint: try escaping the preceding hash: `\\#`\n\nerror: the character `#` is not valid in code\n   \u250c\u2500 out.typ:27:1\n   \u2502\n27 \u2502 ## Do/Aavoid Comparison\n   \u2502  ^\n   \u2502\n   = hint: the preceding hash is causing this to parse in code mode\n   = hint: try escaping the preceding hash: `\\#`\n\n"
+      }
+    },
+    {
+      "prompt_key": "021c2bb68b11ca172712b2c4f22f1f141490a71a46a1b1210a3fa6cb43c6e817",
+      "extraction": "unclosed",
+      "original_grade": {
+        "compile_pass": false,
+        "rendered_nonempty": false,
+        "markdown_leak": false
+      },
+      "raw_grade": {
+        "compile_pass": false,
+        "rendered_nonempty": false,
+        "markdown_leak": false,
+        "error": "error: unclosed raw text\n   \u250c\u2500 out.typ:1:0\n   \u2502  \n 1 \u2502 \u256d ```typst\n 2 \u2502 \u2502 @page {\n 3 \u2502 \u2502   size: 15cm 20cm;\n 4 \u2502 \u2502   margin: 1cm;\n   \u00b7 \u2502\n93 \u2502 \u2502     \"Step 5\"\n94 \u2502 \u2502     \"Step\n   \u2502 \u2570\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500^\n\n"
+      },
+      "extracted_grade": {
+        "compile_pass": false,
+        "rendered_nonempty": false,
+        "markdown_leak": false,
+        "error": "error: unclosed raw text\n   \u250c\u2500 out.typ:1:0\n   \u2502  \n 1 \u2502 \u256d ```typst\n 2 \u2502 \u2502 @page {\n 3 \u2502 \u2502   size: 15cm 20cm;\n 4 \u2502 \u2502   margin: 1cm;\n   \u00b7 \u2502\n93 \u2502 \u2502     \"Step 5\"\n94 \u2502 \u2502     \"Step\n   \u2502 \u2570\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500^\n\n"
+      }
+    },
+    {
+      "prompt_key": "027707ad4cbc3ba9b88c051ef1146db86d613fe74b375d67901df87e458aefd7",
+      "extraction": "unchanged",
+      "original_grade": {
+        "compile_pass": true,
+        "rendered_nonempty": true,
+        "markdown_leak": true
+      },
+      "raw_grade": {
+        "compile_pass": true,
+        "rendered_nonempty": true,
+        "markdown_leak": true
+      },
+      "extracted_grade": {
+        "compile_pass": true,
+        "rendered_nonempty": true,
+        "markdown_leak": true
+      }
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "scope": "Full extracted Run B reference targets, before token truncation; same compile and text checks as clean-v1. No filtering.",
+  "typst": "typst 0.15.1 (9dfd3a08)",
+  "total": 767,
+  "compile_pass": 741,
+  "rendered_nonempty": 727,
+  "first_errors": [
+    [
+      "error: unexpected closing bracket",
+      16
+    ],
+    [
+      "error: unknown symbol modifier",
+      2
+    ],
+    [
+      "error: unknown variable: sect",
+      2
+    ],
+    [
+      "downloading @preview/polylux:0.3.1",
+      1
+    ],
+    [
+      "error: only element functions can be used as selectors",
+      1
+    ],
+    [
+      "error: file not found (searched at /tmp/tmpa9lr0f1n/refs.bib)",
+      1
+    ],
+    [
+      "error: file not found (searched at /tmp/tmp6tz66vb0/references.yml)",
+      1
+    ],
+    [
+      "error: file not found (searched at /tmp/tmpw5w0pb2b/refs.bib)",
+      1
+    ],
+    [
+      "error: file not found (searched at /tmp/tmpayeofqdq/figures/accuracy_curve.png)",
+      1
+    ]
+  ]
+}

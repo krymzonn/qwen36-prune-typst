@@ -1,0 +1,227 @@
+{
+  "models": {
+    "pruned40": {
+      "counts": {
+        "nonempty": 22,
+        "capped_other": 43,
+        "uncapped_compile_failure": 24,
+        "capped_repeat_flag": 9,
+        "compiled_empty": 2
+      },
+      "uncapped_top_errors": [
+        [
+          "error: the character `#` is not valid in code",
+          3
+        ],
+        [
+          "error: unclosed delimiter",
+          2
+        ],
+        [
+          "error: unexpected argument",
+          2
+        ],
+        [
+          "error: expected comma",
+          1
+        ],
+        [
+          "error: can only be used when context is known",
+          1
+        ]
+      ],
+      "all_capped_including_success": 53
+    },
+    "goodfire-div40": {
+      "counts": {
+        "nonempty": 21,
+        "capped_other": 39,
+        "uncapped_compile_failure": 31,
+        "capped_repeat_flag": 7,
+        "compiled_empty": 2
+      },
+      "uncapped_top_errors": [
+        [
+          "error: the character `#` is not valid in code",
+          3
+        ],
+        [
+          "error: unexpected argument: leading",
+          2
+        ],
+        [
+          "error: expected comma",
+          2
+        ],
+        [
+          "error: unexpected argument: color",
+          2
+        ],
+        [
+          "error: unknown variable: name",
+          1
+        ]
+      ],
+      "all_capped_including_success": 46
+    },
+    "experttie": {
+      "counts": {
+        "uncapped_compile_failure": 32,
+        "nonempty": 23,
+        "capped_repeat_flag": 6,
+        "capped_other": 37,
+        "compiled_empty": 2
+      },
+      "uncapped_top_errors": [
+        [
+          "error: expected comma",
+          4
+        ],
+        [
+          "error: unclosed delimiter",
+          4
+        ],
+        [
+          "error: the character `#` is not valid in code",
+          2
+        ],
+        [
+          "error: unknown variable: status-icon",
+          1
+        ],
+        [
+          "error: expected string or function, found content",
+          1
+        ]
+      ],
+      "all_capped_including_success": 44
+    },
+    "A": {
+      "counts": {
+        "nonempty": 26,
+        "capped_repeat_flag": 13,
+        "capped_other": 32,
+        "uncapped_compile_failure": 27,
+        "compiled_empty": 2
+      },
+      "uncapped_top_errors": [
+        [
+          "error: unclosed delimiter",
+          7
+        ],
+        [
+          "error: expected comma",
+          3
+        ],
+        [
+          "error: expected argument list",
+          2
+        ],
+        [
+          "error: unexpected argument: leading",
+          1
+        ],
+        [
+          "error: unknown variable: PE",
+          1
+        ]
+      ],
+      "all_capped_including_success": 48
+    },
+    "B": {
+      "counts": {
+        "nonempty": 32,
+        "uncapped_compile_failure": 28,
+        "capped_other": 28,
+        "capped_repeat_flag": 10,
+        "compiled_empty": 2
+      },
+      "uncapped_top_errors": [
+        [
+          "error: unclosed delimiter",
+          3
+        ],
+        [
+          "error: the character `#` is not valid in code",
+          2
+        ],
+        [
+          "error: expected content, found integer",
+          1
+        ],
+        [
+          "error: expected comma",
+          1
+        ],
+        [
+          "error: unknown variable: dataset",
+          1
+        ]
+      ],
+      "all_capped_including_success": 42
+    }
+  },
+  "oracle_nonempty": 30,
+  "all_three": 15,
+  "only_one": {
+    "pruned40": 3,
+    "goodfire-div40": 2,
+    "experttie": 4
+  },
+  "eos": {
+    "pruned40": {
+      "complete": 214,
+      "rows": 767
+    },
+    "A": {
+      "complete": 442,
+      "rows": 767
+    },
+    "B": {
+      "complete": 471,
+      "rows": 767
+    }
+  },
+  "top_absolute_expert_shifts": [
+    {
+      "donor_layer": 11,
+      "original_expert": 229,
+      "principle": "ui, layout and graphics",
+      "before": 2207,
+      "after": 365,
+      "delta": -1842
+    },
+    {
+      "donor_layer": 15,
+      "original_expert": 133,
+      "principle": "code and document formatting",
+      "before": 1741,
+      "after": 638,
+      "delta": -1103
+    },
+    {
+      "donor_layer": 27,
+      "original_expert": 200,
+      "principle": "math notation and stem",
+      "before": 175,
+      "after": 1028,
+      "delta": 853
+    },
+    {
+      "donor_layer": 23,
+      "original_expert": 19,
+      "principle": "math and latex notation",
+      "before": 794,
+      "after": 107,
+      "delta": -687
+    },
+    {
+      "donor_layer": 13,
+      "original_expert": 58,
+      "principle": "code syntax skeleton",
+      "before": 0,
+      "after": 639,
+      "delta": 639
+    }
+  ]
+}

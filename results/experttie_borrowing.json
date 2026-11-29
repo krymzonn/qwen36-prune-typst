@@ -1,0 +1,110 @@
+{
+  "experttie-base-clean-v1": {
+    "scope": "clean-v1 teacher-forced prompt and reference tokens",
+    "blocks": [
+      {
+        "block": 1,
+        "sibling_assignments": 13202,
+        "assignments": 475904,
+        "borrowing_rate": 0.027740888918773535
+      },
+      {
+        "block": 2,
+        "sibling_assignments": 21606,
+        "assignments": 475904,
+        "borrowing_rate": 0.045399912587412584
+      },
+      {
+        "block": 3,
+        "sibling_assignments": 9838,
+        "assignments": 475904,
+        "borrowing_rate": 0.020672236417428724
+      },
+      {
+        "block": 4,
+        "sibling_assignments": 7826,
+        "assignments": 475904,
+        "borrowing_rate": 0.016444493006993008
+      },
+      {
+        "block": 5,
+        "sibling_assignments": 12812,
+        "assignments": 475904,
+        "borrowing_rate": 0.026921395911780527
+      },
+      {
+        "block": 6,
+        "sibling_assignments": 9673,
+        "assignments": 475904,
+        "borrowing_rate": 0.02032552783754707
+      },
+      {
+        "block": 7,
+        "sibling_assignments": 6837,
+        "assignments": 475904,
+        "borrowing_rate": 0.01436634279182356
+      },
+      {
+        "block": 8,
+        "sibling_assignments": 17768,
+        "assignments": 475904,
+        "borrowing_rate": 0.0373352608929532
+      }
+    ],
+    "self_routing_fraction": 0.973849242704411
+  },
+  "experttie-recovered500-clean-v1": {
+    "scope": "clean-v1 teacher-forced prompt and reference tokens",
+    "blocks": [
+      {
+        "block": 1,
+        "sibling_assignments": 16037,
+        "assignments": 475904,
+        "borrowing_rate": 0.03369797270037655
+      },
+      {
+        "block": 2,
+        "sibling_assignments": 16060,
+        "assignments": 475904,
+        "borrowing_rate": 0.03374630177514793
+      },
+      {
+        "block": 3,
+        "sibling_assignments": 11029,
+        "assignments": 475904,
+        "borrowing_rate": 0.02317484198493814
+      },
+      {
+        "block": 4,
+        "sibling_assignments": 9105,
+        "assignments": 475904,
+        "borrowing_rate": 0.01913200981710597
+      },
+      {
+        "block": 5,
+        "sibling_assignments": 11302,
+        "assignments": 475904,
+        "borrowing_rate": 0.023748487089833244
+      },
+      {
+        "block": 6,
+        "sibling_assignments": 12204,
+        "assignments": 475904,
+        "borrowing_rate": 0.025643827326519635
+      },
+      {
+        "block": 7,
+        "sibling_assignments": 12231,
+        "assignments": 475904,
+        "borrowing_rate": 0.025700561457772997
+      },
+      {
+        "block": 8,
+        "sibling_assignments": 18701,
+        "assignments": 475904,
+        "borrowing_rate": 0.039295740317374935
+      }
+    ],
+    "self_routing_fraction": 0.9719825321913663
+  }
+}

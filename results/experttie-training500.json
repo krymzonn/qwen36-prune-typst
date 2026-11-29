@@ -1,0 +1,20 @@
+{
+  "model": "/artifacts/qwen36-pruned-base",
+  "output": "/artifacts/expert-tie-recovery-500",
+  "max_length": 384,
+  "max_steps": 500,
+  "accumulation": 4,
+  "stage3_bias": -2.5,
+  "save_roundtrip_probe": false,
+  "dataset": "AlvaroCentellas/typst-instruct",
+  "revision": "eb34b7907a0ebfe1a8601cf33d235ee5490e8d52",
+  "eligible_rows": 767,
+  "trainable_parameters": 19256320,
+  "peak_gpu_bytes_allocated": 15780980736,
+  "train_runtime": 6454.9338,
+  "train_samples_per_second": 0.31,
+  "train_steps_per_second": 0.077,
+  "total_flos": 2.960397543060019e+16,
+  "train_loss": 0.808778099834919,
+  "epoch": 2.604954367666232
+}

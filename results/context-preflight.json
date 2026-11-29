@@ -1,0 +1,24 @@
+{
+  "revision": "eb34b7907a0ebfe1a8601cf33d235ee5490e8d52",
+  "384-original": {
+    "cohort_sha256": "db5012502269c37895cd38cb1b5e6db36443a1ca63cdfb7ecfb452e17b2c1afc",
+    "eligible_rows": 767,
+    "rows_with_appended_eos": 214,
+    "supervised_tokens_per_pass": 178973,
+    "input_tokens_per_pass": 271121
+  },
+  "1024-original": {
+    "cohort_sha256": "db5012502269c37895cd38cb1b5e6db36443a1ca63cdfb7ecfb452e17b2c1afc",
+    "eligible_rows": 767,
+    "rows_with_appended_eos": 442,
+    "supervised_tokens_per_pass": 441288,
+    "input_tokens_per_pass": 533436
+  },
+  "1024-bare": {
+    "cohort_sha256": "db5012502269c37895cd38cb1b5e6db36443a1ca63cdfb7ecfb452e17b2c1afc",
+    "eligible_rows": 767,
+    "rows_with_appended_eos": 471,
+    "supervised_tokens_per_pass": 400470,
+    "input_tokens_per_pass": 492618
+  }
+}

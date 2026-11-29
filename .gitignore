@@ -1,5 +1,6 @@
 /artifacts/
 /logs/
+/reports/session1.json
 .~lock.*#
 *.safetensors
 *.bin

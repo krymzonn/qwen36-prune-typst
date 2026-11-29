@@ -5,7 +5,8 @@ import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from typst_instruct import DATASET, REVISION, format_prompt, source, split_rows
+from typst_instruct import DATASET, REVISION, split_rows
+from recovery_data import examples_for_training
 
 
 def main():
@@ -13,13 +14,22 @@ def main():
     parser.add_argument("--model", default="/artifacts/qwen36-pruned-base")
     parser.add_argument("--output", type=Path, default=Path("/artifacts/pruned40-recovery"))
     parser.add_argument("--max-length", type=int, default=384)
+    parser.add_argument("--cohort-limit", type=int, help="Eligibility under the original prompt-length limit")
+    parser.add_argument("--target-format", choices=("original", "bare"), default="original")
+    parser.add_argument("--expected-data", help="Preflight manifest to check before loading weights")
     parser.add_argument("--max-steps", type=int, default=100)
     parser.add_argument("--accumulation", type=int, default=4)
     parser.add_argument("--stage3-bias", type=float, help="Reconstruct Stage 3 on Freq-40 before adding PEFT")
     parser.add_argument("--save-roundtrip-probe", action="store_true", help="Save verification logits for the smoke adapter")
+    parser.add_argument("--length-probe", action="store_true",
+                        help="Two-step VRAM smoke using only examples that reach --max-length")
     args = parser.parse_args()
     if min(args.max_length, args.max_steps, args.accumulation) <= 0 or args.output.exists():
         parser.error("use positive training limits and a new output path")
+    if args.length_probe and args.max_steps != 2:
+        parser.error("--length-probe requires --max-steps 2")
+    if args.cohort_limit is not None and not 0 < args.cohort_limit <= args.max_length:
+        parser.error("--cohort-limit must be positive and no greater than --max-length")
 
     import torch
     from datasets import Dataset, load_dataset
@@ -50,16 +60,15 @@ def main():
     set_seed(42)
     tokenizer = AutoTokenizer.from_pretrained(args.model, local_files_only=True)
     rows, _ = split_rows(load_dataset(DATASET, revision=REVISION, split="train"))
-    examples = []
-    for row in rows:
-        prefix = tokenizer(format_prompt(tokenizer, row["prompt"]), add_special_tokens=False).input_ids
-        answer = tokenizer(source(row["completion"]), add_special_tokens=False).input_ids
-        if len(prefix) >= args.max_length or not answer:
-            continue
-        target = (answer + [tokenizer.eos_token_id])[:args.max_length - len(prefix)]
-        examples.append({"input_ids": prefix + target, "labels": [-100] * len(prefix) + target})
+    examples, cohort = examples_for_training(rows, tokenizer, args.max_length, args.cohort_limit or args.max_length,
+                                             args.target_format, args.length_probe)
     if not examples:
         parser.error("no completions fit --max-length")
+    if args.expected_data:
+        pinned = json.loads(Path(args.expected_data).read_text())
+        if pinned["revision"] != REVISION or cohort != pinned.get(f"{args.max_length}-{args.target_format}"):
+            parser.error("Tokenized data disagree with the pinned cohort preflight")
+    print(json.dumps(cohort), flush=True)
     model = Qwen3_5MoeForCausalLM.from_pretrained(
         args.model, local_files_only=True, dtype=torch.bfloat16, device_map="cuda",
         attn_implementation="sdpa", experts_implementation="eager",
@@ -115,7 +124,7 @@ def main():
             inference_model = trainer.accelerator.unwrap_model(model, keep_fp32_wrapper=False)
             torch.save(adapter_probe(inference_model, tokenizer), checkpoint / "roundtrip_logits.pt")
         report = {**vars(args), "output": str(args.output), "dataset": DATASET, "revision": REVISION,
-                  "eligible_rows": len(examples), "trainable_parameters": model.get_nb_trainable_parameters()[0],
+                  **cohort, "trainable_parameters": model.get_nb_trainable_parameters()[0],
                   "peak_gpu_bytes_allocated": torch.cuda.max_memory_allocated(), **metrics}
         (checkpoint / "training.json").write_text(json.dumps(report, indent=2))
         checkpoint.rename(args.output)

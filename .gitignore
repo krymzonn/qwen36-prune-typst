@@ -8,3 +8,4 @@
 *.pdf
 !/outcomes/*.pdf
 __pycache__/
+/extra-sources/

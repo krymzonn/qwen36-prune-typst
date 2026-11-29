@@ -1,8 +1,8 @@
 # Pruning Qwen3.6-35B-A3B for executable Typst
 
-We kept 40 of 256 routed experts per layer in the text tower of [Qwen3.6-35B-A3B](https://huggingface.co/Qwen/Qwen3.6-35B-A3B), then fine-tuned the pruned model in BF16 on one AMD RX 7900 XTX (24 GB). The test: give the model a document request, compile its generated Typst, and check the PDF for text.
+I kept 40 of 256 routed experts per layer in the text tower of [Qwen3.6-35B-A3B](https://huggingface.co/Qwen/Qwen3.6-35B-A3B), then fine-tuned the pruned model in BF16 on one AMD RX 7900 XTX (24 GB). The test: give the model a document request, compile its generated Typst, and check the PDF for text.
 
-**On the same 100 held-out prompts, changing the training data made the largest difference we measured.** Changing expert selection or sharing gave 21–23 PDFs with extractable text. On the original frequency-pruned checkpoint, a longer training window raised that count from 22 to 26; training on bare Typst instead of code wrapped in commentary raised it to **32**. Extractable text is a useful minimum check. It does not establish that a document looks right or answers the prompt.
+**On the same 100 held-out prompts, changing the training data made the largest measured difference.** Changing expert selection or sharing gave 21–23 PDFs with extractable text. On the original frequency-pruned checkpoint, a longer training window raised that count from 22 to 26; training on bare Typst instead of code wrapped in commentary raised it to **32**. Extractable text is a useful minimum check. It does not establish that a document looks right or answers the prompt.
 
 ## Two-page research note
 
@@ -10,7 +10,7 @@ We kept 40 of 256 routed experts per layer in the text tower of [Qwen3.6-35B-A3B
 | :---: | :---: |
 | [![Research note page 1](outcomes/qwen36-typst-page-1.png)](outcomes/qwen36-typst-screen.pdf) | [![Research note page 2](outcomes/qwen36-typst-page-2.png)](outcomes/qwen36-typst-screen.pdf) |
 
-[Download 2-page PDF (screen)](outcomes/qwen36-typst-screen.pdf) · [Download 2-page PDF (600 DPI laser print)](outcomes/qwen36-typst-print.pdf) · [Abstract, introduction & conclusions](outcomes/summary.md)
+[Download 2-page PDF (screen)](outcomes/qwen36-typst-screen.pdf) · [Download 2-page PDF (600 DPI laser print)](outcomes/qwen36-typst-print.pdf) · [Abstract, introduction & conclusions](outcomes/summary.md) · [Typst source and figure scripts](outcomes/src/)
 
 ---
 
@@ -59,7 +59,7 @@ Run A predicted the original references best (**0.855** loss). Run B had higher 
 ## Which experts survived, and which were used?
 
 - **Freq-40:** Count top-8 assignments over 200 [Typst-Train](https://huggingface.co/datasets/TechxGenus/Typst-Train) documents on CPU (41,421 tokens). Keep the 40 most-selected experts in each of 40 layers and slice the corresponding router rows. This removes **84.4% of routed expert slots**; top-k stays at 8 and the shared expert in each layer stays intact. The pruned text model has 7.46B parameters (13.90 GiB of BF16 weights).
-- **Goodfire-Div-40:** Combine Typst frequency with technical keywords from [expert descriptors](extra-sources/qwen-experts.json), then use maximal marginal relevance to discourage similar router rows. This replaced **374 of 1,600 slots (23.4%)** at the same parameter count. [Which experts changed](results/goodfire_div40_diff.md)
+- **Goodfire-Div-40:** Combine Typst frequency with technical keywords from expert descriptors, then use maximal marginal relevance to discourage similar router rows. This replaced **374 of 1,600 slots (23.4%)** at the same parameter count. [Selected expert IDs](results/goodfire_div40_selection.json) · [Which experts changed](results/goodfire_div40_diff.md)
 - **EXPERT-TIE:** Start with the exact Freq-40 experts. In layers 4–35, four consecutive layers share a pool of 160 experts. Each layer retains its own router, initialized with all four sets of keys and a −2.5 bias on sibling slots. Expert storage is shared; expanded routers add 7.87M parameters (~15 MiB in BF16). On 25 identical teacher-forced inputs, GPU-measured sibling borrowing went from **2.62% to 2.80%** after recovery. [Per-block measurements](results/experttie_borrowing.json)
 
 Across these three 384-token runs, 15 prompts rendered text with all three models and 30 with at least one (an *oracle union*). Run B rendered text on 17 of those 30 prompts plus 15 others. The output counts conceal real differences in which prompts worked.
@@ -101,12 +101,18 @@ The trainer uses batch size 1, accumulation 4, activation checkpointing, BF16, S
 
 For the other comparisons, see the [Goodfire selection procedure](scripts/goodfire.py), [Stage 3 retrofit](scripts/expert_tie.py) and [CPU warm-start and adapter checks](scripts/06_experttie_check.py). The [A/B runner](scripts/context_ladder.py) shows how the two long-context runs start independently from Freq-40 and how each eval slice is matched to the original control.
 
+Recomputing descriptor-guided selection or its labeled borrowing replay requires a separately obtained `qwen-experts.json` at `extra-sources/qwen-experts.json`. The CSV is not used. The saved-results audit and recovery from an existing pruned checkpoint do not need either file.
+
 **What `clean-v1` scores.** The [split and chat formatting](scripts/typst_instruct.py) group normalized prompts before holding out validation data from [typst-instruct](https://huggingface.co/datasets/AlvaroCentellas/typst-instruct). An image-file filter is applied after splitting. The evaluator decodes greedily with thinking disabled, grades the raw response, and separately grades source extracted from a single complete Typst fence when available. It does not repair an unclosed fence. The tables use the latter grade: `typst compile` must succeed within 10 seconds, then `pdftotext` must find non-whitespace text for a nonempty render. Reference loss uses the same original targets for every arm, including B. [Grader and generation code](scripts/04_eval_typst.py)
 
 ## Scope and next experiment
 
-These are paired observations on one validation set and one training seed. The first validation slices informed failure analysis, and five validation prompts informed the EXPERT-TIE warm start. We have not measured general capability retention relative to the full model, visual layout quality, or prompt fulfillment. In particular, **66/100** Run B outputs still failed to compile.
+These are paired observations on one validation set and one training seed. The first validation slices informed failure analysis, and five validation prompts informed the EXPERT-TIE warm start. This study did not measure general capability retention relative to the full model, visual layout quality, or prompt fulfillment. In particular, **66/100** Run B outputs still failed to compile.
 
 The proposed next experiment on [White Circle's Halo](https://github.com/whitecircle/halo) is to train with [GRPO](https://arxiv.org/abs/2402.03300) using compilation, rendered-page layout, and requested content as reward signals for one-page technical reference sheets. Empty documents and literal code blocks can compile, so compile success alone would make a poor reward. No RL results are reported here.
 
-**Method references:** [Martin Jaggi, *Tying the Loop — Tied Expert Layers in Mixture-of-Experts Language Models*](https://arxiv.org/abs/2606.16825) inspired the post-hoc pooling experiment. [Lu et al. (ACL 2024), *Not All Experts are Equal: Efficient Expert Pruning and Skipping for Mixture-of-Experts Large Language Models*](https://doi.org/10.18653/v1/2024.acl-long.334) provides related post-training expert-pruning context. Goodfire's *[Neurons as an Interpretable Basis](https://www.goodfire.com/research/neurons-as-an-interpretable-basis)* provides interpretability context; the [descriptor file](extra-sources/qwen-experts.json) records its own survey and rescoring provenance in `meta.source`. Diversity selection uses [Carbonell and Goldstein's maximal marginal relevance](https://doi.org/10.1145/290941.291025).
+**Authorship & workflow.** I conducted this study with LLM agents assisting with implementation, analysis, and editing. The repository includes the evaluation outputs and scripts used to check the reported results.
+
+**Method references:** [Martin Jaggi, *Tying the Loop — Tied Expert Layers in Mixture-of-Experts Language Models*](https://arxiv.org/abs/2606.16825) inspired the post-hoc pooling experiment. [Lu et al. (ACL 2024), *Not All Experts are Equal: Efficient Expert Pruning and Skipping for Mixture-of-Experts Large Language Models*](https://doi.org/10.18653/v1/2024.acl-long.334) provides related post-training expert-pruning context. Diversity selection uses [Carbonell and Goldstein's maximal marginal relevance](https://doi.org/10.1145/290941.291025).
+
+The expert labels come from a 20 August 2026 survey, rescored on 26 September 2026 according to the descriptor file’s metadata. The [selection manifest](results/goodfire_div40_selection.json) records the retained IDs and the input SHA-256. Goodfire’s [neuron study](https://www.goodfire.com/research/neurons-as-an-interpretable-basis) provides interpretability context.

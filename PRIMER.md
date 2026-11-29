@@ -1,5 +1,7 @@
 # Halo Sprint — Agent Primer (`AGENTS.md`)
 
+> Historical experiment plan. See README.md and results/ manifests for the exact configuration and measurements run.
+
 ## 1. Mission & Deadline
 - **Goal:** Build a tight, reproducible open-source post-training repo on `Qwen/Qwen3.6-35B-A3B` demonstrating **Typst-calibrated MoE expert pruning + nonstandard router/expert retrofit + BF16 recovery fine-tuning** using Hugging Face `transformers`, `peft`, and `trl`.
 - **Target deadline:** Sunday, **2026-11-29 23:59 CET** (safe buffer ahead of White Circle's Halo Competition Nov 30 cutoff).
@@ -92,4 +94,3 @@ Pick **one** (or both if time permits) on the exact same pruned checkpoint for a
 - `.gitignore` must exclude `/artifacts`, `*.safetensors`, `*.bin`, `*.pt`, `*.pdf`, `__pycache__/`.
 - Keep scripts modular and CLI-driven (`01_inspect.py`, `02_profile_cpu.py`, `03_prune.py`, `04_eval_typst.py`, `05_train_trl.py`).
 - Every script prints a short, structured summary and exits non-zero on NaN loss or OOM.
-

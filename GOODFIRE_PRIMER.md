@@ -1,5 +1,7 @@
 # Goodfire-Guided + Diversity Pruning Primer (`GOODFIRE_PRIMER.md`)
 
+> Historical experiment plan. See README.md and results/ manifests for the exact configuration and measurements run.
+
 ## Goal
 Build and evaluate `goodfire-div40` — a 40-expert/layer pruned checkpoint of `Qwen/Qwen3.6-35B-A3B` selected by combining:
 1. Existing Typst calibration frequencies (`/artifacts/profile_typst.pt`)

@@ -1,0 +1,384 @@
+<?xml version="1.0" encoding="utf-8"  standalone="no"?>
+<svg 
+ width="538" height="114"
+ viewBox="0 0 538 114"
+ xmlns="http://www.w3.org/2000/svg"
+ xmlns:xlink="http://www.w3.org/1999/xlink"
+>
+
+<title>Gnuplot</title>
+<desc>Produced by GNUPLOT 6.0 patchlevel 5 </desc>
+
+<g id="gnuplot_canvas">
+
+<rect x="0" y="0" width="538" height="114" fill="none"/>
+<defs>
+
+	<circle id='gpDot' r='0.5' stroke-width='0.5' stroke='currentColor'/>
+	<path id='gpPt0' stroke-width='0.333' stroke='currentColor' d='M-1,0 h2 M0,-1 v2'/>
+	<path id='gpPt1' stroke-width='0.333' stroke='currentColor' d='M-1,-1 L1,1 M1,-1 L-1,1'/>
+	<path id='gpPt2' stroke-width='0.333' stroke='currentColor' d='M-1,0 L1,0 M0,-1 L0,1 M-1,-1 L1,1 M-1,1 L1,-1'/>
+	<rect id='gpPt3' stroke-width='0.333' stroke='currentColor' x='-1' y='-1' width='2' height='2'/>
+	<rect id='gpPt4' stroke-width='0.333' stroke='currentColor' fill='currentColor' x='-1' y='-1' width='2' height='2'/>
+	<circle id='gpPt5' stroke-width='0.333' stroke='currentColor' cx='0' cy='0' r='1'/>
+	<use xlink:href='#gpPt5' id='gpPt6' fill='currentColor' stroke='none'/>
+	<path id='gpPt7' stroke-width='0.333' stroke='currentColor' d='M0,-1.33 L-1.33,0.67 L1.33,0.67 z'/>
+	<use xlink:href='#gpPt7' id='gpPt8' fill='currentColor' stroke='none'/>
+	<use xlink:href='#gpPt7' id='gpPt9' stroke='currentColor' transform='rotate(180)'/>
+	<use xlink:href='#gpPt9' id='gpPt10' fill='currentColor' stroke='none'/>
+	<use xlink:href='#gpPt3' id='gpPt11' stroke='currentColor' transform='rotate(45)'/>
+	<use xlink:href='#gpPt11' id='gpPt12' fill='currentColor' stroke='none'/>
+	<path id='gpPt13' stroke-width='0.333' stroke='currentColor' d='M0,1.330 L1.265,0.411 L0.782,-1.067 L-0.782,-1.076 L-1.265,0.411 z'/>
+	<use xlink:href='#gpPt13' id='gpPt14' fill='currentColor' stroke='none'/>
+	<filter id='textbox' filterUnits='objectBoundingBox' x='0' y='0' height='1' width='1'>
+	  <feFlood flood-color='white' flood-opacity='1' result='bgnd'/>
+	  <feComposite in='SourceGraphic' in2='bgnd' operator='atop'/>
+	</filter>
+	<filter id='greybox' filterUnits='objectBoundingBox' x='0' y='0' height='1' width='1'>
+	  <feFlood flood-color='lightgrey' flood-opacity='1' result='grey'/>
+	  <feComposite in='SourceGraphic' in2='grey' operator='atop'/>
+	</filter>
+</defs>
+<g fill="none" color="white" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+<g fill="none" color="white" stroke="currentColor" stroke-width="0.45" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.45" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 57,  57,  57)' points = '1.00,9.01 13.00,9.01 13.00,2.01 1.00,2.01 '/>
+	</g>
+	<path stroke='rgb( 71,  71,  71)'  d='M1.00,9.01 L1.00,2.01 L13.00,2.01 L13.00,9.01 L1.00,9.01 Z  '/></g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.45" stroke-linecap="butt" stroke-linejoin="miter">
+	<defs>
+		<pattern id='gpPat1' patternUnits='userSpaceOnUse' x='0' y='0' width='8' height='8'>
+			<path style='fill:none; stroke:rgb(0,0,0)' d='M-4,0 L8,12 M0,-4 L12,8'/>
+		</pattern>
+	</defs>
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon  fill = 'url(#gpPat1)' points = '113.00,9.01 125.00,9.01 125.00,2.01 113.00,2.01 '/>
+	</g>
+	<path stroke='rgb( 71,  71,  71)'  d='M113.00,9.01 L113.00,2.01 L125.00,2.01 L125.00,9.01 L113.00,9.01 Z  '/></g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.45" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(203, 203, 203)' points = '212.00,9.01 224.00,9.01 224.00,2.01 212.00,2.01 '/>
+	</g>
+	<path stroke='rgb( 71,  71,  71)'  d='M212.00,9.01 L212.00,2.01 L224.00,2.01 L224.00,9.01 L212.00,9.01 Z  '/></g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.45" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(255, 255, 255)' points = '338.99,9.01 350.99,9.01 350.99,2.01 338.99,2.01 '/>
+	</g>
+	<path stroke='rgb( 71,  71,  71)'  d='M338.99,9.01 L338.99,2.01 L350.99,2.01 L350.99,9.01 L338.99,9.01 Z  '/></g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.45" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(156, 156, 156)' points = '447.99,9.01 459.99,9.01 459.99,2.01 447.99,2.01 '/>
+	</g>
+	<path stroke='rgb( 71,  71,  71)'  d='M447.99,9.01 L447.99,2.01 L459.99,2.01 L459.99,9.01 L447.99,9.01 Z  '/></g>
+<g fill="none" color="black" stroke="rgb( 71,  71,  71)" stroke-width="0.40" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.40" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 57,  57,  57)' points = '85.00,29.01 184.00,29.01 184.00,17.01 85.00,17.01 '/>
+	</g>
+	<path stroke='rgb( 71,  71,  71)'  d='M85.00,29.01 L85.00,17.01 L184.00,17.01 L184.00,29.01 L85.00,29.01 Z  '/></g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.40" stroke-linecap="butt" stroke-linejoin="miter">
+	<defs>
+		<pattern id='gpPat2' patternUnits='userSpaceOnUse' x='0' y='0' width='8' height='8'>
+			<path style='fill:none; stroke:rgb(0,0,0)' d='M-4,0 L8,12 M0,-4 L12,8'/>
+		</pattern>
+	</defs>
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon  fill = 'url(#gpPat2)' points = '184.00,29.01 224.50,29.01 224.50,17.01 184.00,17.01 '/>
+	</g>
+	<path stroke='rgb( 71,  71,  71)'  d='M184.00,29.01 L184.00,17.01 L224.50,17.01 L224.50,29.01 L184.00,29.01 Z  '/></g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.40" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(203, 203, 203)' points = '224.50,29.01 417.99,29.01 417.99,17.01 224.50,17.01 '/>
+	</g>
+	<path stroke='rgb( 71,  71,  71)'  d='M224.50,29.01 L224.50,17.01 L417.99,17.01 L417.99,29.01 L224.50,29.01 Z  '/></g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.40" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(255, 255, 255)' points = '417.99,29.01 525.99,29.01 525.99,17.01 417.99,17.01 '/>
+	</g>
+	<path stroke='rgb( 71,  71,  71)'  d='M417.99,29.01 L417.99,17.01 L525.99,17.01 L525.99,29.01 L417.99,29.01 Z  '/></g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.40" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(156, 156, 156)' points = '525.99,29.01 534.99,29.01 534.99,17.01 525.99,17.01 '/>
+	</g>
+	<path stroke='rgb( 71,  71,  71)'  d='M525.99,29.01 L525.99,17.01 L534.99,17.01 L534.99,29.01 L525.99,29.01 Z  '/></g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.40" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 57,  57,  57)' points = '85.00,46.01 179.50,46.01 179.50,34.01 85.00,34.01 '/>
+	</g>
+	<path stroke='rgb( 71,  71,  71)'  d='M85.00,46.01 L85.00,34.01 L179.50,34.01 L179.50,46.01 L85.00,46.01 Z  '/></g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.40" stroke-linecap="butt" stroke-linejoin="miter">
+	<defs>
+		<pattern id='gpPat3' patternUnits='userSpaceOnUse' x='0' y='0' width='8' height='8'>
+			<path style='fill:none; stroke:rgb(0,0,0)' d='M-4,0 L8,12 M0,-4 L12,8'/>
+		</pattern>
+	</defs>
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon  fill = 'url(#gpPat3)' points = '179.50,46.01 211.00,46.01 211.00,34.01 179.50,34.01 '/>
+	</g>
+	<path stroke='rgb( 71,  71,  71)'  d='M179.50,46.01 L179.50,34.01 L211.00,34.01 L211.00,46.01 L179.50,46.01 Z  '/></g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.40" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(203, 203, 203)' points = '211.00,46.01 386.49,46.01 386.49,34.01 211.00,34.01 '/>
+	</g>
+	<path stroke='rgb( 71,  71,  71)'  d='M211.00,46.01 L211.00,34.01 L386.49,34.01 L386.49,46.01 L211.00,46.01 Z  '/></g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.40" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(255, 255, 255)' points = '386.49,46.01 525.99,46.01 525.99,34.01 386.49,34.01 '/>
+	</g>
+	<path stroke='rgb( 71,  71,  71)'  d='M386.49,46.01 L386.49,34.01 L525.99,34.01 L525.99,46.01 L386.49,46.01 Z  '/></g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.40" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(156, 156, 156)' points = '525.99,46.01 534.99,46.01 534.99,34.01 525.99,34.01 '/>
+	</g>
+	<path stroke='rgb( 71,  71,  71)'  d='M525.99,46.01 L525.99,34.01 L534.99,34.01 L534.99,46.01 L525.99,46.01 Z  '/></g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.40" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 57,  57,  57)' points = '85.00,63.00 188.50,63.00 188.50,51.01 85.00,51.01 '/>
+	</g>
+	<path stroke='rgb( 71,  71,  71)'  d='M85.00,63.00 L85.00,51.01 L188.50,51.01 L188.50,63.00 L85.00,63.00 Z  '/></g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.40" stroke-linecap="butt" stroke-linejoin="miter">
+	<defs>
+		<pattern id='gpPat4' patternUnits='userSpaceOnUse' x='0' y='0' width='8' height='8'>
+			<path style='fill:none; stroke:rgb(0,0,0)' d='M-4,0 L8,12 M0,-4 L12,8'/>
+		</pattern>
+	</defs>
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon  fill = 'url(#gpPat4)' points = '188.50,63.00 215.50,63.00 215.50,51.01 188.50,51.01 '/>
+	</g>
+	<path stroke='rgb( 71,  71,  71)'  d='M188.50,63.00 L188.50,51.01 L215.50,51.01 L215.50,63.00 L188.50,63.00 Z  '/></g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.40" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(203, 203, 203)' points = '215.50,63.00 381.99,63.00 381.99,51.01 215.50,51.01 '/>
+	</g>
+	<path stroke='rgb( 71,  71,  71)'  d='M215.50,63.00 L215.50,51.01 L381.99,51.01 L381.99,63.00 L215.50,63.00 Z  '/></g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.40" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(255, 255, 255)' points = '381.99,63.00 525.99,63.00 525.99,51.01 381.99,51.01 '/>
+	</g>
+	<path stroke='rgb( 71,  71,  71)'  d='M381.99,63.00 L381.99,51.01 L525.99,51.01 L525.99,63.00 L381.99,63.00 Z  '/></g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.40" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(156, 156, 156)' points = '525.99,63.00 534.99,63.00 534.99,51.01 525.99,51.01 '/>
+	</g>
+	<path stroke='rgb( 71,  71,  71)'  d='M525.99,63.00 L525.99,51.01 L534.99,51.01 L534.99,63.00 L525.99,63.00 Z  '/></g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.40" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 57,  57,  57)' points = '85.00,84.00 202.00,84.00 202.00,72.00 85.00,72.00 '/>
+	</g>
+	<path stroke='rgb( 71,  71,  71)'  d='M85.00,84.00 L85.00,72.00 L202.00,72.00 L202.00,84.00 L85.00,84.00 Z  '/></g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.40" stroke-linecap="butt" stroke-linejoin="miter">
+	<defs>
+		<pattern id='gpPat5' patternUnits='userSpaceOnUse' x='0' y='0' width='8' height='8'>
+			<path style='fill:none; stroke:rgb(0,0,0)' d='M-4,0 L8,12 M0,-4 L12,8'/>
+		</pattern>
+	</defs>
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon  fill = 'url(#gpPat5)' points = '202.00,84.00 260.50,84.00 260.50,72.00 202.00,72.00 '/>
+	</g>
+	<path stroke='rgb( 71,  71,  71)'  d='M202.00,84.00 L202.00,72.00 L260.50,72.00 L260.50,84.00 L202.00,84.00 Z  '/></g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.40" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(203, 203, 203)' points = '260.50,84.00 404.49,84.00 404.49,72.00 260.50,72.00 '/>
+	</g>
+	<path stroke='rgb( 71,  71,  71)'  d='M260.50,84.00 L260.50,72.00 L404.49,72.00 L404.49,84.00 L260.50,84.00 Z  '/></g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.40" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(255, 255, 255)' points = '404.49,84.00 525.99,84.00 525.99,72.00 404.49,72.00 '/>
+	</g>
+	<path stroke='rgb( 71,  71,  71)'  d='M404.49,84.00 L404.49,72.00 L525.99,72.00 L525.99,84.00 L404.49,84.00 Z  '/></g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.40" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(156, 156, 156)' points = '525.99,84.00 534.99,84.00 534.99,72.00 525.99,72.00 '/>
+	</g>
+	<path stroke='rgb( 71,  71,  71)'  d='M525.99,84.00 L525.99,72.00 L534.99,72.00 L534.99,84.00 L525.99,84.00 Z  '/></g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.40" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 57,  57,  57)' points = '85.00,101.00 229.00,101.00 229.00,89.00 85.00,89.00 '/>
+	</g>
+	<path stroke='rgb( 71,  71,  71)'  d='M85.00,101.00 L85.00,89.00 L229.00,89.00 L229.00,101.00 L85.00,101.00 Z  '/></g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.40" stroke-linecap="butt" stroke-linejoin="miter">
+	<defs>
+		<pattern id='gpPat6' patternUnits='userSpaceOnUse' x='0' y='0' width='8' height='8'>
+			<path style='fill:none; stroke:rgb(0,0,0)' d='M-4,0 L8,12 M0,-4 L12,8'/>
+		</pattern>
+	</defs>
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon  fill = 'url(#gpPat6)' points = '229.00,101.00 273.99,101.00 273.99,89.00 229.00,89.00 '/>
+	</g>
+	<path stroke='rgb( 71,  71,  71)'  d='M229.00,101.00 L229.00,89.00 L273.99,89.00 L273.99,101.00 L229.00,101.00 Z  '/></g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.40" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(203, 203, 203)' points = '273.99,101.00 399.99,101.00 399.99,89.00 273.99,89.00 '/>
+	</g>
+	<path stroke='rgb( 71,  71,  71)'  d='M273.99,101.00 L273.99,89.00 L399.99,89.00 L399.99,101.00 L273.99,101.00 Z  '/></g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.40" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(255, 255, 255)' points = '399.99,101.00 525.99,101.00 525.99,89.00 399.99,89.00 '/>
+	</g>
+	<path stroke='rgb( 71,  71,  71)'  d='M399.99,101.00 L399.99,89.00 L525.99,89.00 L525.99,101.00 L399.99,101.00 Z  '/></g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.40" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(156, 156, 156)' points = '525.99,101.00 534.99,101.00 534.99,89.00 525.99,89.00 '/>
+	</g>
+	<path stroke='rgb( 71,  71,  71)'  d='M525.99,101.00 L525.99,89.00 L534.99,89.00 L534.99,101.00 L525.99,101.00 Z  '/></g>
+<g fill="none" color="black" stroke="rgb( 71,  71,  71)" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(255, 255, 255)' points = '200.15,27.61 208.35,27.61 208.35,18.41 200.15,18.41 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(255, 255, 255)' points = '191.15,44.61 199.35,44.61 199.35,35.41 191.15,35.41 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(255, 255, 255)' points = '197.90,61.60 206.10,61.60 206.10,52.41 197.90,52.41 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(255, 255, 255)' points = '224.85,82.60 237.65,82.60 237.65,73.40 224.85,73.40 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(255, 255, 255)' points = '245.10,99.60 257.90,99.60 257.90,90.40 245.10,90.40 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="rgb(255, 255, 255)" stroke-width="0.35" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.35" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(170, 170, 170)' stroke-dasharray='0.3,0.7'  d='M1.01,67.49 L535.00,67.49  '/></g>
+<g fill="none" color="black" stroke="rgb(170, 170, 170)" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+	<g id="gnuplot_plot_1"  fill="none"><title>gnuplot_plot_1</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+	</g>
+<g fill="none" color="white" stroke="black" stroke-width="2.00" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="2.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<g transform="translate(17.00,8.11)" stroke="none" fill="black" font-family="IBM Plex Sans" font-size="8.00"  text-anchor="start">
+		<text>Nonempty render</text>
+	</g>
+	<g transform="translate(129.00,8.11)" stroke="none" fill="black" font-family="IBM Plex Sans" font-size="8.00"  text-anchor="start">
+		<text>Capped repeat</text>
+	</g>
+	<g transform="translate(228.00,8.11)" stroke="none" fill="black" font-family="IBM Plex Sans" font-size="8.00"  text-anchor="start">
+		<text>Capped unclassified</text>
+	</g>
+	<g transform="translate(354.99,8.11)" stroke="none" fill="black" font-family="IBM Plex Sans" font-size="8.00"  text-anchor="start">
+		<text>Uncapped error</text>
+	</g>
+	<g transform="translate(463.99,8.11)" stroke="none" fill="black" font-family="IBM Plex Sans" font-size="8.00"  text-anchor="start">
+		<text>No text</text>
+	</g>
+	<g transform="translate(79.00,25.65)" stroke="none" fill="black" font-family="IBM Plex Sans" font-size="8.10"  text-anchor="end">
+		<text>Freq-40</text>
+	</g>
+	<g transform="translate(134.50,25.61)" stroke="none" fill="rgb(255,255,255)" font-family="IBM Plex Sans" font-size="8.00"  text-anchor="middle">
+		<text>22</text>
+	</g>
+	<g transform="translate(204.25,25.61)" stroke="none" fill="rgb(0,0,0)" font-family="IBM Plex Sans" font-size="8.00"  text-anchor="middle">
+		<text>9</text>
+	</g>
+	<g transform="translate(321.24,25.61)" stroke="none" fill="rgb(0,0,0)" font-family="IBM Plex Sans" font-size="8.00"  text-anchor="middle">
+		<text>43</text>
+	</g>
+	<g transform="translate(471.99,25.61)" stroke="none" fill="rgb(0,0,0)" font-family="IBM Plex Sans" font-size="8.00"  text-anchor="middle">
+		<text>24</text>
+	</g>
+	<g transform="translate(530.49,25.61)" stroke="none" fill="rgb(0,0,0)" font-family="IBM Plex Sans" font-size="8.00"  text-anchor="middle">
+		<text>2</text>
+	</g>
+	<g transform="translate(79.00,42.65)" stroke="none" fill="black" font-family="IBM Plex Sans" font-size="8.10"  text-anchor="end">
+		<text>Goodfire-Div-40</text>
+	</g>
+	<g transform="translate(132.25,42.61)" stroke="none" fill="rgb(255,255,255)" font-family="IBM Plex Sans" font-size="8.00"  text-anchor="middle">
+		<text>21</text>
+	</g>
+	<g transform="translate(195.25,42.61)" stroke="none" fill="rgb(0,0,0)" font-family="IBM Plex Sans" font-size="8.00"  text-anchor="middle">
+		<text>7</text>
+	</g>
+	<g transform="translate(298.74,42.61)" stroke="none" fill="rgb(0,0,0)" font-family="IBM Plex Sans" font-size="8.00"  text-anchor="middle">
+		<text>39</text>
+	</g>
+	<g transform="translate(456.24,42.61)" stroke="none" fill="rgb(0,0,0)" font-family="IBM Plex Sans" font-size="8.00"  text-anchor="middle">
+		<text>31</text>
+	</g>
+	<g transform="translate(530.49,42.61)" stroke="none" fill="rgb(0,0,0)" font-family="IBM Plex Sans" font-size="8.00"  text-anchor="middle">
+		<text>2</text>
+	</g>
+	<g transform="translate(79.00,59.64)" stroke="none" fill="black" font-family="IBM Plex Sans" font-size="8.10"  text-anchor="end">
+		<text>EXPERT-TIE</text>
+	</g>
+	<g transform="translate(136.75,59.60)" stroke="none" fill="rgb(255,255,255)" font-family="IBM Plex Sans" font-size="8.00"  text-anchor="middle">
+		<text>23</text>
+	</g>
+	<g transform="translate(202.00,59.60)" stroke="none" fill="rgb(0,0,0)" font-family="IBM Plex Sans" font-size="8.00"  text-anchor="middle">
+		<text>6</text>
+	</g>
+	<g transform="translate(298.74,59.60)" stroke="none" fill="rgb(0,0,0)" font-family="IBM Plex Sans" font-size="8.00"  text-anchor="middle">
+		<text>37</text>
+	</g>
+	<g transform="translate(453.99,59.60)" stroke="none" fill="rgb(0,0,0)" font-family="IBM Plex Sans" font-size="8.00"  text-anchor="middle">
+		<text>32</text>
+	</g>
+	<g transform="translate(530.49,59.60)" stroke="none" fill="rgb(0,0,0)" font-family="IBM Plex Sans" font-size="8.00"  text-anchor="middle">
+		<text>2</text>
+	</g>
+	<g transform="translate(79.00,80.64)" stroke="none" fill="black" font-family="IBM Plex Sans" font-size="8.10"  text-anchor="end">
+		<text>A · 1,024 original</text>
+	</g>
+	<g transform="translate(143.50,80.60)" stroke="none" fill="rgb(255,255,255)" font-family="IBM Plex Sans" font-size="8.00"  text-anchor="middle">
+		<text>26</text>
+	</g>
+	<g transform="translate(231.25,80.60)" stroke="none" fill="rgb(0,0,0)" font-family="IBM Plex Sans" font-size="8.00"  text-anchor="middle">
+		<text>13</text>
+	</g>
+	<g transform="translate(332.49,80.60)" stroke="none" fill="rgb(0,0,0)" font-family="IBM Plex Sans" font-size="8.00"  text-anchor="middle">
+		<text>32</text>
+	</g>
+	<g transform="translate(465.24,80.60)" stroke="none" fill="rgb(0,0,0)" font-family="IBM Plex Sans" font-size="8.00"  text-anchor="middle">
+		<text>27</text>
+	</g>
+	<g transform="translate(530.49,80.60)" stroke="none" fill="rgb(0,0,0)" font-family="IBM Plex Sans" font-size="8.00"  text-anchor="middle">
+		<text>2</text>
+	</g>
+	<g transform="translate(79.00,97.64)" stroke="none" fill="black" font-family="IBM Plex Sans" font-size="8.10"  text-anchor="end">
+		<text>B · 1,024 bare</text>
+	</g>
+	<g transform="translate(157.00,97.60)" stroke="none" fill="rgb(255,255,255)" font-family="IBM Plex Sans" font-size="8.00"  text-anchor="middle">
+		<text>32</text>
+	</g>
+	<g transform="translate(251.50,97.60)" stroke="none" fill="rgb(0,0,0)" font-family="IBM Plex Sans" font-size="8.00"  text-anchor="middle">
+		<text>10</text>
+	</g>
+	<g transform="translate(336.99,97.60)" stroke="none" fill="rgb(0,0,0)" font-family="IBM Plex Sans" font-size="8.00"  text-anchor="middle">
+		<text>28</text>
+	</g>
+	<g transform="translate(462.99,97.60)" stroke="none" fill="rgb(0,0,0)" font-family="IBM Plex Sans" font-size="8.00"  text-anchor="middle">
+		<text>28</text>
+	</g>
+	<g transform="translate(530.49,97.60)" stroke="none" fill="rgb(0,0,0)" font-family="IBM Plex Sans" font-size="8.00"  text-anchor="middle">
+		<text>2</text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="rgb(  0,   0,   0)" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+</g>
+</svg>
+

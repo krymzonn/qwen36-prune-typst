@@ -1,0 +1,186 @@
+<?xml version="1.0" encoding="utf-8"  standalone="no"?>
+<svg 
+ width="538" height="82"
+ viewBox="0 0 538 82"
+ xmlns="http://www.w3.org/2000/svg"
+ xmlns:xlink="http://www.w3.org/1999/xlink"
+>
+
+<title>Gnuplot</title>
+<desc>Produced by GNUPLOT 6.0 patchlevel 5 </desc>
+
+<g id="gnuplot_canvas">
+
+<rect x="0" y="0" width="538" height="82" fill="none"/>
+<defs>
+
+	<circle id='gpDot' r='0.5' stroke-width='0.5' stroke='currentColor'/>
+	<path id='gpPt0' stroke-width='0.333' stroke='currentColor' d='M-1,0 h2 M0,-1 v2'/>
+	<path id='gpPt1' stroke-width='0.333' stroke='currentColor' d='M-1,-1 L1,1 M1,-1 L-1,1'/>
+	<path id='gpPt2' stroke-width='0.333' stroke='currentColor' d='M-1,0 L1,0 M0,-1 L0,1 M-1,-1 L1,1 M-1,1 L1,-1'/>
+	<rect id='gpPt3' stroke-width='0.333' stroke='currentColor' x='-1' y='-1' width='2' height='2'/>
+	<rect id='gpPt4' stroke-width='0.333' stroke='currentColor' fill='currentColor' x='-1' y='-1' width='2' height='2'/>
+	<circle id='gpPt5' stroke-width='0.333' stroke='currentColor' cx='0' cy='0' r='1'/>
+	<use xlink:href='#gpPt5' id='gpPt6' fill='currentColor' stroke='none'/>
+	<path id='gpPt7' stroke-width='0.333' stroke='currentColor' d='M0,-1.33 L-1.33,0.67 L1.33,0.67 z'/>
+	<use xlink:href='#gpPt7' id='gpPt8' fill='currentColor' stroke='none'/>
+	<use xlink:href='#gpPt7' id='gpPt9' stroke='currentColor' transform='rotate(180)'/>
+	<use xlink:href='#gpPt9' id='gpPt10' fill='currentColor' stroke='none'/>
+	<use xlink:href='#gpPt3' id='gpPt11' stroke='currentColor' transform='rotate(45)'/>
+	<use xlink:href='#gpPt11' id='gpPt12' fill='currentColor' stroke='none'/>
+	<path id='gpPt13' stroke-width='0.333' stroke='currentColor' d='M0,1.330 L1.265,0.411 L0.782,-1.067 L-0.782,-1.076 L-1.265,0.411 z'/>
+	<use xlink:href='#gpPt13' id='gpPt14' fill='currentColor' stroke='none'/>
+	<filter id='textbox' filterUnits='objectBoundingBox' x='0' y='0' height='1' width='1'>
+	  <feFlood flood-color='white' flood-opacity='1' result='bgnd'/>
+	  <feComposite in='SourceGraphic' in2='bgnd' operator='atop'/>
+	</filter>
+	<filter id='greybox' filterUnits='objectBoundingBox' x='0' y='0' height='1' width='1'>
+	  <feFlood flood-color='lightgrey' flood-opacity='1' result='grey'/>
+	  <feComposite in='SourceGraphic' in2='grey' operator='atop'/>
+	</filter>
+</defs>
+<g fill="none" color="white" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+<g fill="none" color="black" stroke="black" stroke-width="0.80" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.80" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(  0,   0,   0)' points = '100.80,23.00 99.53,21.19 104.01,23.00 99.53,24.81 100.80,23.00 '/>
+	</g>
+	<path stroke='rgb(  0,   0,   0)'  d='M100.80,23.00 L99.53,21.19 L104.01,23.00 L99.53,24.81 L100.80,23.00 Z  '/>	<path stroke='rgb(  0,   0,   0)'  d='M7.01,23.00 L100.80,23.00  '/></g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.80" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(  0,   0,   0)' points = '208.80,23.00 207.53,21.19 212.01,23.00 207.53,24.81 208.80,23.00 '/>
+	</g>
+	<path stroke='rgb(  0,   0,   0)'  d='M208.80,23.00 L207.53,21.19 L212.01,23.00 L207.53,24.81 L208.80,23.00 Z  '/>	<path stroke='rgb(  0,   0,   0)'  d='M113.01,23.00 L208.80,23.00  '/></g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.80" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(  0,   0,   0)' points = '316.79,23.00 315.52,21.19 320.00,23.00 315.52,24.81 316.79,23.00 '/>
+	</g>
+	<path stroke='rgb(  0,   0,   0)'  d='M316.79,23.00 L315.52,21.19 L320.00,23.00 L315.52,24.81 L316.79,23.00 Z  '/>	<path stroke='rgb(  0,   0,   0)'  d='M221.01,23.00 L316.79,23.00  '/></g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.80" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(  0,   0,   0)' points = '427.79,23.00 426.52,21.19 431.00,23.00 426.52,24.81 427.79,23.00 '/>
+	</g>
+	<path stroke='rgb(  0,   0,   0)'  d='M427.79,23.00 L426.52,21.19 L431.00,23.00 L426.52,24.81 L427.79,23.00 Z  '/>	<path stroke='rgb(  0,   0,   0)'  d='M329.00,23.00 L427.79,23.00  '/></g>
+<g fill="none" color="black" stroke="rgb(  0,   0,   0)" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+	<g id="gnuplot_plot_1"  fill="none"><title>gnuplot_plot_1</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+	</g>
+<g fill="none" color="white" stroke="black" stroke-width="2.00" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="2.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<g transform="translate(2.00,9.32)" stroke="none" fill="black" font-family="IBM Plex Mono" font-size="7.10"  text-anchor="start">
+		<text xml:space="preserve">01   SOURCE</text>
+	</g>
+	<g transform="translate(7.00,22.61)" stroke="none" fill="black" font-family="IBM Plex Sans" font-size="8.00"  text-anchor="start">
+		<text></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="black" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<use xlink:href='#gpPt6' transform='translate(4.00,23.01) scale(1.95)' color='black'/>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<g transform="translate(2.00,42.26)" stroke="none" fill="black" font-family="IBM Plex Sans" font-size="10.00"  font-weight="bold"  text-anchor="start">
+		<text>Qwen3.6-35B-A3B</text>
+	</g>
+	<g transform="translate(2.00,57.60)" stroke="none" fill="black" font-family="IBM Plex Sans" font-size="8.00"  text-anchor="start">
+		<text>Text tower · 40 layers</text>
+	</g>
+	<g transform="translate(2.00,71.60)" stroke="none" fill="black" font-family="IBM Plex Sans" font-size="8.00"  text-anchor="start">
+		<text>256 routed per layer</text>
+	</g>
+	<g transform="translate(108.00,9.32)" stroke="none" fill="black" font-family="IBM Plex Mono" font-size="7.10"  text-anchor="start">
+		<text xml:space="preserve">02   CPU PROFILE</text>
+	</g>
+	<g transform="translate(113.00,22.61)" stroke="none" fill="black" font-family="IBM Plex Sans" font-size="8.00"  text-anchor="start">
+		<text></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<use xlink:href='#gpPt6' transform='translate(110.00,23.01) scale(1.95)' color='black'/>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<g transform="translate(108.00,42.26)" stroke="none" fill="black" font-family="IBM Plex Sans" font-size="10.00"  font-weight="bold"  text-anchor="start">
+		<text>Count top-8 routes</text>
+	</g>
+	<g transform="translate(108.00,57.60)" stroke="none" fill="black" font-family="IBM Plex Sans" font-size="8.00"  text-anchor="start">
+		<text>200 Typst-Train docs</text>
+	</g>
+	<g transform="translate(108.00,71.60)" stroke="none" fill="black" font-family="IBM Plex Sans" font-size="8.00"  text-anchor="start">
+		<text>41,421 tokens</text>
+	</g>
+	<g transform="translate(216.00,9.32)" stroke="none" fill="black" font-family="IBM Plex Mono" font-size="7.10"  text-anchor="start">
+		<text xml:space="preserve">03   CPU PRUNE</text>
+	</g>
+	<g transform="translate(221.00,22.61)" stroke="none" fill="black" font-family="IBM Plex Sans" font-size="8.00"  text-anchor="start">
+		<text></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<use xlink:href='#gpPt6' transform='translate(218.00,23.01) scale(1.95)' color='black'/>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<g transform="translate(216.00,42.26)" stroke="none" fill="black" font-family="IBM Plex Sans" font-size="10.00"  font-weight="bold"  text-anchor="start">
+		<text>Keep 40 per layer</text>
+	</g>
+	<g transform="translate(216.00,57.60)" stroke="none" fill="black" font-family="IBM Plex Sans" font-size="8.00"  text-anchor="start">
+		<text>7.46B parameters</text>
+	</g>
+	<g transform="translate(216.00,71.60)" stroke="none" fill="black" font-family="IBM Plex Sans" font-size="8.00"  text-anchor="start">
+		<text>13.90 GiB BF16</text>
+	</g>
+	<g transform="translate(323.99,9.32)" stroke="none" fill="black" font-family="IBM Plex Mono" font-size="7.10"  text-anchor="start">
+		<text xml:space="preserve">04   GPU RECOVERY</text>
+	</g>
+	<g transform="translate(328.99,22.61)" stroke="none" fill="black" font-family="IBM Plex Sans" font-size="8.00"  text-anchor="start">
+		<text></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<use xlink:href='#gpPt6' transform='translate(325.99,23.01) scale(1.95)' color='black'/>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<g transform="translate(323.99,42.26)" stroke="none" fill="black" font-family="IBM Plex Sans" font-size="10.00"  font-weight="bold"  text-anchor="start">
+		<text>Tune LoRA + routers</text>
+	</g>
+	<g transform="translate(323.99,57.60)" stroke="none" fill="black" font-family="IBM Plex Sans" font-size="8.00"  text-anchor="start">
+		<text>500 BF16 steps</text>
+	</g>
+	<g transform="translate(323.99,71.60)" stroke="none" fill="black" font-family="IBM Plex Sans" font-size="8.00"  text-anchor="start">
+		<text>RX 7900 XTX · 24 GB</text>
+	</g>
+	<g transform="translate(434.99,9.32)" stroke="none" fill="black" font-family="IBM Plex Mono" font-size="7.10"  text-anchor="start">
+		<text xml:space="preserve">05   HOLDOUT</text>
+	</g>
+	<g transform="translate(439.99,22.61)" stroke="none" fill="black" font-family="IBM Plex Sans" font-size="8.00"  text-anchor="start">
+		<text></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<use xlink:href='#gpPt6' transform='translate(436.99,23.01) scale(1.95)' color='black'/>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<g transform="translate(434.99,42.26)" stroke="none" fill="black" font-family="IBM Plex Sans" font-size="10.00"  font-weight="bold"  text-anchor="start">
+		<text>Grade 100 prompts</text>
+	</g>
+	<g transform="translate(434.99,57.60)" stroke="none" fill="black" font-family="IBM Plex Sans" font-size="8.00"  text-anchor="start">
+		<text>clean-v1 · typst compile</text>
+	</g>
+	<g transform="translate(434.99,71.60)" stroke="none" fill="black" font-family="IBM Plex Sans" font-size="8.00"  text-anchor="start">
+		<text>pdftotext checks for text</text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+</g>
+</svg>
+

@@ -1,5 +1,7 @@
 # Post-Hoc EXPERT-TIE (Stage 3) Primer (`EXPERT_TIE_PRIMER.md`)
 
+> Historical experiment plan. See README.md and results/ manifests for the exact configuration and measurements run.
+
 ## Goal
 Build and evaluate **Post-hoc EXPERT-TIE (Stage 3)** on top of the existing `Freq-40` checkpoint (`/artifacts/qwen36-pruned-base` or equivalent 40-expert `Freq-40` dir) under the **exact same** 500-step BF16 TRL recovery budget and `clean-v1` Typst eval protocol.
 

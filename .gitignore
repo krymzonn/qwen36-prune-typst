@@ -1,9 +1,10 @@
 /artifacts/
 /logs/
-/reports/session1.json
+/reports/
 .~lock.*#
 *.safetensors
 *.bin
 *.pt
 *.pdf
+!/outcomes/*.pdf
 __pycache__/

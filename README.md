@@ -101,6 +101,14 @@ The trainer uses batch size 1, accumulation 4, activation checkpointing, BF16, S
 
 For the other comparisons, see the [Goodfire selection procedure](scripts/goodfire.py), [Stage 3 retrofit](scripts/expert_tie.py) and [CPU warm-start and adapter checks](scripts/06_experttie_check.py). The [A/B runner](scripts/context_ladder.py) shows how the two long-context runs start independently from Freq-40 and how each eval slice is matched to the original control.
 
+**Intact BF16 baseline (CPU).** From the host, start the [CPU launcher](scripts/run_intact_cpu.sh) in the running container; `exec -d` lets you close the terminal:
+
+```bash
+podman --root /opt/halo-sprint/podman exec -d -w /workspace halo-rocm bash scripts/run_intact_cpu.sh
+```
+
+The launcher evaluates `/models/qwen3.6` with 24 OpenMP threads and the same 1,024-token generation cap. It runs the 25 + 25 + 50 `clean-v1` slices, checking each saved report's settings, ordered prompt keys, and reference-token counts against Freq-40 Run B. Rerunning the command reuses complete matching slices. Follow `logs/intact-bf16-cpu-queue.log` from the repo root; the three reports are written under `results/intact-bf16-cpu-clean-v1*.json`.
+
 Recomputing descriptor-guided selection or its labeled borrowing replay requires a separately obtained `qwen-experts.json` at `extra-sources/qwen-experts.json`. The CSV is not used. The saved-results audit and recovery from an existing pruned checkpoint do not need either file.
 
 **What `clean-v1` scores.** The [split and chat formatting](scripts/typst_instruct.py) group normalized prompts before holding out validation data from [typst-instruct](https://huggingface.co/datasets/AlvaroCentellas/typst-instruct). An image-file filter is applied after splitting. The evaluator decodes greedily with thinking disabled, grades the raw response, and separately grades source extracted from a single complete Typst fence when available. It does not repair an unclosed fence. The tables use the latter grade: `typst compile` must succeed within 10 seconds, then `pdftotext` must find non-whitespace text for a nonempty render. Reference loss uses the same original targets for every arm, including B. [Grader and generation code](scripts/04_eval_typst.py)

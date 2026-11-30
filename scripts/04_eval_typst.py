@@ -63,6 +63,8 @@ def reference_loss(causal_lm, joined, labels, target_length):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--model", default="/artifacts/qwen36-pruned-base")
+    parser.add_argument("--device", choices=("cpu", "cuda"), default="cuda",
+                        help="Device for BF16 reference scoring and generation (default: cuda)")
     parser.add_argument("--adapter", help="Local recovery adapter for this pruned base")
     parser.add_argument("--stage3-bias", type=float, help="Reconstruct Stage 3 for step-zero evaluation")
     parser.add_argument("--run-name", required=True)
@@ -108,10 +110,13 @@ def main():
     if args.offset + args.samples > len(val):
         parser.error(f"only {len(val)} validation examples")
     tokenizer = AutoTokenizer.from_pretrained(args.model, local_files_only=True)
-    model = Qwen3_5MoeForCausalLM.from_pretrained(
-        args.model, local_files_only=True, dtype=torch.bfloat16, device_map="cuda",
-        attn_implementation="sdpa", experts_implementation="eager",
-    ).eval()
+    model, info = Qwen3_5MoeForCausalLM.from_pretrained(
+        args.model, local_files_only=True, dtype=torch.bfloat16, device_map=args.device,
+        attn_implementation="sdpa", experts_implementation="eager", output_loading_info=True,
+    )
+    if info["missing_keys"] or info["mismatched_keys"]:
+        raise RuntimeError(f"Incomplete text checkpoint load: {info['missing_keys']=}, {info['mismatched_keys']=}")
+    model.eval()
     if args.adapter:
         metadata = Path(args.adapter) / "training.json"
         trained_bias = json.loads(metadata.read_text()).get("stage3_bias") if metadata.exists() else None
@@ -122,42 +127,61 @@ def main():
         from expert_tie import apply_stage3_expert_tie, borrowing_report, measure_borrowing
         apply_stage3_expert_tie(model, args.stage3_bias)
         # Pool concatenation leaves large freed blocks in the ROCm allocator.
-        torch.cuda.empty_cache()
+        if args.device == "cuda":
+            torch.cuda.empty_cache()
         layers = model.model.layers
         counts = {}
     if args.adapter:
         from peft import PeftModel
-        model = PeftModel.from_pretrained(model, args.adapter, autocast_adapter_dtype=False).eval()
+        model = PeftModel.from_pretrained(model, args.adapter, torch_device=args.device,
+                                          autocast_adapter_dtype=False).eval()
     # LoRA and modules_to_save are installed on the base model's actual submodules.
     causal_lm = model.get_base_model() if args.adapter else model
+    setup_seconds = time.monotonic() - start
+    print(json.dumps({"device": args.device, "setup_seconds": setup_seconds}), flush=True)
     results = []
     with torch.inference_mode():
         for row in val[args.offset:args.offset + args.samples]:
-            ids, ref, joined, labels, target_length = reference_batch(tokenizer, row, "cuda")
+            reference_start = time.monotonic()
+            ids, ref, joined, labels, target_length = reference_batch(tokenizer, row, args.device)
             with measure_borrowing(layers, counts) if args.stage3_bias is not None else nullcontext():
                 loss = reference_loss(causal_lm, joined, labels, target_length)
             if not math.isfinite(loss):
                 raise ValueError("Nonfinite reference completion loss")
+            generation_start = time.monotonic()
+            reference_seconds = generation_start - reference_start
             sequence = model.generate(ids, attention_mask=torch.ones_like(ids), do_sample=False,
                                       num_beams=1, max_new_tokens=args.max_new_tokens, use_cache=True)
+            if args.device == "cuda":
+                torch.cuda.synchronize()
+            generation_seconds = time.monotonic() - generation_start
             tokens = sequence[0, ids.shape[1]:]
             raw = tokenizer.decode(tokens, skip_special_tokens=True)
             typ, extraction = extract_source(raw)
             entry = dict(prompt=row["prompt"], prompt_key=prompt_key(row["prompt"]), raw=raw,
                          raw_grade=grade(raw), extraction=extraction,
                          loss=loss, loss_tokens=target_length, generated_tokens=tokens.numel(),
+                         reference_seconds=reference_seconds, generation_seconds=generation_seconds,
                          at_token_limit=tokens.numel() == args.max_new_tokens,
                          diff=list(difflib.unified_diff(ref.splitlines(), typ.splitlines(), lineterm="")),
                          **grade(typ))
             results.append(entry)
             print(json.dumps({"sample": len(results), "compile_pass": entry["compile_pass"],
-                              "at_token_limit": entry["at_token_limit"]}), flush=True)
+                              "at_token_limit": entry["at_token_limit"], "generated_tokens": tokens.numel(),
+                              "reference_seconds": reference_seconds,
+                              "generation_seconds": generation_seconds}), flush=True)
 
+    total_generated = sum(x["generated_tokens"] for x in results)
+    generation_seconds = sum(x["generation_seconds"] for x in results)
     summary = {
         "compile_rate": sum(x["compile_pass"] for x in results) / len(results),
         "rendered_nonempty_rate": sum(x["rendered_nonempty"] for x in results) / len(results),
         "completion_loss": sum(x["loss"] * x["loss_tokens"] for x in results) / sum(x["loss_tokens"] for x in results),
-        "seconds": time.monotonic() - start, "peak_gpu_bytes_allocated": torch.cuda.max_memory_allocated(),
+        "setup_seconds": setup_seconds, "reference_seconds": sum(x["reference_seconds"] for x in results),
+        "generated_tokens": total_generated, "generation_seconds": generation_seconds,
+        "generation_tokens_per_second": total_generated / generation_seconds,
+        "seconds": time.monotonic() - start,
+        "peak_gpu_bytes_allocated": torch.cuda.max_memory_allocated() if args.device == "cuda" else None,
     }
     report = {**vars(args), "dataset": DATASET, "revision": REVISION, "validation_size": len(val),
               "eval_protocol": "clean-v1", "reference_loss_token_limit": 512, "loss_chunk_tokens": 16,

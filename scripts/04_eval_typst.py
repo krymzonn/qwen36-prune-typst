@@ -12,6 +12,8 @@ import time
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
+from recovery_checkpoints import publish_json
+
 
 from typst_instruct import (
     DATASET, REVISION, SYSTEM, eligible_for_clean_eval, extract_source, prompt_key, reference_batch, split_rows,
@@ -91,8 +93,7 @@ def main():
         report = {"original_run": original["run_name"], "typst": subprocess.check_output(
             ["typst", "--version"], text=True).strip(), "results": rows}
         output.parent.mkdir(exist_ok=True)
-        with output.open("x") as f:
-            json.dump(report, f, indent=2)
+        publish_json(output, report)
         print(json.dumps({"output": str(output), "compiled": sum(r["extracted_grade"]["compile_pass"] for r in rows),
                           "samples": len(rows)}))
         return
@@ -166,8 +167,7 @@ def main():
     if args.stage3_bias is not None:
         report["borrowing"] = borrowing_report(counts)
     output.parent.mkdir(exist_ok=True)
-    with output.open("x") as f:
-        json.dump(report, f, indent=2)
+    publish_json(output, report)
     print(json.dumps({"output": str(output), **summary}))
 
 

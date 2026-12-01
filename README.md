@@ -2,21 +2,27 @@
 
 I kept 40 of 256 routed experts per layer in the text tower of [Qwen3.6-35B-A3B](https://huggingface.co/Qwen/Qwen3.6-35B-A3B), then fine-tuned the pruned model in BF16 on one AMD RX 7900 XTX (24 GB). The test: give the model a document request, compile its generated Typst, and check the PDF for text.
 
-**On the same 100 held-out prompts, changing the training data made the largest measured difference.** Changing expert selection or sharing gave 21–23 PDFs with extractable text. On the original frequency-pruned checkpoint, a longer training window raised that count from 22 to 26; training on bare Typst instead of code wrapped in commentary raised it to **32**. Extractable text is a useful minimum check. It does not establish that a document looks right or answers the prompt.
+**On the same 100 held-out prompts, changing the training data made the largest measured difference in the original five runs.** At a 384-token training window, changing expert selection or sharing gave 21–23 PDFs with extractable text. On the original frequency-pruned checkpoint, a longer training window raised that count from 22 to 26; training on bare Typst instead of code wrapped in commentary raised it to **32**. Extractable text is a useful minimum check. It does not establish that a document looks right or answers the prompt.
 
-## Two-page research note
+## Research note (29 November) and addendum (1 December 2026)
 
 | Page 1 — Results, failure audit & grader | Page 2 — Pruning, EXPERT-TIE & compute |
 | :---: | :---: |
 | [![Research note page 1](outcomes/qwen36-typst-page-1.png)](outcomes/qwen36-typst-screen.pdf) | [![Research note page 2](outcomes/qwen36-typst-page-2.png)](outcomes/qwen36-typst-screen.pdf) |
 
-[Download 2-page PDF (screen)](outcomes/qwen36-typst-screen.pdf) · [Download 2-page PDF (600 DPI laser print)](outcomes/qwen36-typst-print.pdf) · [Abstract, introduction & conclusions](outcomes/summary.md) · [Typst source and figure scripts](outcomes/src/)
+[Download 3-page PDF (screen)](outcomes/qwen36-typst-screen.pdf) · [Download 3-page PDF (600 DPI laser print)](outcomes/qwen36-typst-print.pdf) · [29 November abstract & conclusions](outcomes/summary.md) · [Typst source and figure scripts](outcomes/src/)
+
+### Page 3 addendum — Holdout audit & intact baseline
+
+On 32 requests that mentioned tables and had a native Typst table in the compiled reference, the intact CPU model produced a native table on **1**; unrecovered Freq-40 and Goodfire-Div-40 on **0 each**. After Run B, Freq-40 produced one on **13**, Goodfire-Div-40 on **11**, and EXPERT-TIE on **10**. On prompt #41 all ten configurations earned a text point, even when the PDF just printed Markdown pipes. On #53, recovered Freq built a native table but gave the wrong Celsius-to-kelvin formula.
+
+[Page 3 preview (PNG)](outcomes/qwen36-typst-page-3.png) · [Full holdout audit: ten configurations, length splits & overlap checks](outcomes/holdout-audit-2026-12-01.md) · [Replay the 1,150 saved grades without model weights](scripts/09_audit_holdout.py)
 
 ---
 
 ## Results on 100 matched prompts
 
-All five runs used the same 767 training rows, 500 optimizer steps, and a generation cap of 1,024 new tokens. The numbers 384 and 1,024 below are **training** limits for prompt and completion together. Reference loss is the token-weighted mean negative log-likelihood of the held-out reference completions (up to 512 reference tokens per prompt).
+The five original recovery runs used the same 767 training rows, 500 optimizer steps, and a generation cap of 1,024 new tokens. The numbers 384 and 1,024 below are **training** limits for prompt and completion together. Reference loss is the token-weighted mean negative log-likelihood of the held-out reference completions (up to 512 reference tokens per prompt).
 
 | Recovery run | Compiled | Nonempty render | Hit token cap ↓ | Reference loss ↓ |
 | :--- | :---: | :---: | :---: | :---: |
@@ -54,7 +60,7 @@ On the first 50 paired prompts, 384-token recovery lowered reference loss from a
 
 At 384 tokens, **553 rows lost their ending**. Run A kept the original rows and formatting but exposed more document content as well as more endings; it does not isolate the effect of EOS alone. The system prompt also requested *only Typst source*, yet **753 targets still had words outside a Typst fence** after the original cleanup. Run B extracted the document body while preserving code examples inside it. None of the 767 rows were dropped: before truncation, 741 extracted targets compiled and 727 rendered text. [Cohort and token counts](results/context-preflight.json) · [Reference compile audit](results/bare-target-compile-audit.json)
 
-Run A predicted the original references best (**0.855** loss). Run B had higher loss (**0.941**) against those same references, but yielded six more compiles and six more nonempty renders. For this task, likelihood and compilation measure different things.
+Among the original five recoveries, Run A predicted the original references best (**0.855** loss). Freq-40 Run B had higher loss (**0.941**) against those same references, but yielded six more compiles and six more nonempty renders. For this task, likelihood and compilation measure different things.
 
 ## Which experts survived, and which were used?
 
@@ -117,7 +123,7 @@ Recomputing descriptor-guided selection or its labeled borrowing replay requires
 
 ## Scope and next experiment
 
-These are paired observations on one validation set and one training seed. The first validation slices informed failure analysis, and five validation prompts informed the EXPERT-TIE warm start. This study did not measure general capability retention relative to the full model, visual layout quality, or prompt fulfillment. In particular, **66/100** Run B outputs still failed to compile.
+These are paired observations on one validation set and one training seed. The first validation slices informed failure analysis, and five validation prompts informed the EXPERT-TIE warm start. The addendum checks document structure and inspects examples; it does not establish general capability retention, visual layout quality, or an overall prompt-fulfillment rate. In particular, **66/100** Freq-40 Run B outputs still failed to compile.
 
 The proposed next experiment on [White Circle's Halo](https://github.com/whitecircle/halo) is to train with [GRPO](https://arxiv.org/abs/2402.03300) using compilation, rendered-page layout, and requested content as reward signals for one-page technical reference sheets. Empty documents and literal code blocks can compile, so compile success alone would make a poor reward. No RL results are reported here.
 

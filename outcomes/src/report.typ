@@ -50,6 +50,10 @@
   margin: (x: 8.5mm, top: 8.5mm, bottom: if brand-mode in ("footer", "stamp") { 9.8mm } else { 8.5mm }),
   header-ascent: 28%,
   footer-descent: 14%,
+  // The opener has no running header. Set its folio opposite the existing footer mark.
+  foreground: context if counter(page).get().first() == 1 {
+    place(bottom + left, dx: 8.5mm, dy: -6.4mm, note[Page #counter(page).display("1 / 1", both: true)])
+  },
   header: context if counter(page).get().first() > 1 {
     align(right, note[#doc-title --- Page #counter(page).display("1 / 1", both: true)])
   },
@@ -464,3 +468,72 @@
 #sec[From checkpoint to executable document]
 #fig(image("qwen36-typst-pipeline-20261129-r06.svg", width: 100%, alt: "Freq-40 path: Qwen text tower, CPU calibration, pruning from 256 to 40 routed experts per layer, single-GPU recovery, compilation and PDF text grading on 100 prompts."), caption: [Freq-40 path. Runs A and B each begin recovery from the checkpoint at stage 03; neither starts from the other’s adapter.])
 #note[Repository: scripts/ for selection, training and grading; results/ for manifests, GPU counts and CPU replay; results/goodfire_div40_selection.json for selected expert IDs and descriptor checksum.]
+#pagebreak()
+
+#sec(tag: "ADDENDUM · 1 DEC 2026")[#text(size: 14.5pt)[Holdout Audit & Intact Baseline]]
+#runin[Recovery restored native Typst tables][On 32 table requests, neither unrecovered CPU model built a native table. Run B did so on 13 prompts for Freq-40, 11 for Goodfire-Div-40 and 10 for EXPERT-TIE. Across all 100 prompts, their PDFs yielded text on 32, 25 and 30 respectively. Most net gains over 384-token training came on longer references.]
+#supp[*Holdout:* 25 + 25 + 50 matched prompts; greedy BF16, thinking off. Of the 100 full reference documents, 97 compiled and 95 yielded non-whitespace PDF text.]
+
+#sec(tag: "1,150 outputs regraded")[Ten configurations on the same 100 prompts]
+#ltable(columns: (39%, 13%, 11%, 11%, 13%, auto),
+  [Model / recipe], [Compiled / 100], [Text / 100], [Cap / 100], [Ref NLL ↓], [Native table / 32],
+  [Intact 35B · CPU], [4], [2], [55], [*0.750*], [1],
+  [Freq-40 · unrecovered CPU], [*43*], [21], [23], [1.482], [0],
+  [Goodfire-Div-40 · unrecovered CPU], [30], [26], [38], [1.505], [0],
+  [Freq-40 · 384 original], [24], [22], [53], [0.960], [11],
+  [Goodfire-Div-40 · 384 original], [23], [21], [46], [0.954], [10],
+  [EXPERT-TIE · 384 original], [25], [23], [44], [0.961], [8],
+  [A · Freq-40 · 1,024 original], [28], [26], [48], [0.855], [9],
+  [*B · Freq-40* · 1,024 bare], [34], [*32*], [42], [0.941], [*13*],
+  [*B · Goodfire-Div-40* · 1,024 bare], [27], [*25*], [41], [0.946], [*11*],
+  [*B · EXPERT-TIE* · 1,024 bare], [32], [*30*], [43], [0.938], [*10*],
+)
+#note[Of Freq CPU’s 43 compiles, 10 were empty and 12 contained only thinking tags. Intact: 41/45 uncapped answers failed. Seven recoveries on GPU; 1,024-new-token cap; NLL over 43,535 reference tokens.]
+
+#sec[What the text score conceals]
+#fig(image("qwen36-typst-holdout-20261201.svg", width: 100%, alt: "A: text versus native-table passes out of 32. Intact CPU 1/1; unrecovered Freq 8/0, Div 10/0; Run B Freq 15/13, Div 11/11, TIE 12/10. B: short versus long reference groups. Freq text passes across 384, A, B: short 18,19,19; long 4,7,13. Div 384 to B: short 20 to 18, long 1 to 7. TIE: short 19 to 19, long 4 to 11."),
+  caption: grid(columns: (1fr, 1fr), column-gutter: 4mm,
+    [A: 32 prompts mentioned tables and had one in the compiled reference. None supplied a `#table(` call. Intact wrote one on 18 prompts; only one document passed `query(table).len() > 0`.],
+    [B: split by the full bare reference in tokens. Freq’s short-reference passes went 18→19→19; long-reference passes went 4→7→13. All six net gains from original targets (A) to bare Typst (B) came in the long group.]),
+)
+#tint[*Same GPU, before recovery → Run B.* Freq / Goodfire / TIE: text per 50 prompts, 13→13 / 13→15 / 15→15; native tables per 13 table requests, 0→4 / 0→5 / 0→5.]
+
+#twocol(split: (50%, 50%))[
+#sec[Did the requested element render?]
+- *\#41 · Three-column table.* Intact and all recovered models built a table. Both unrecovered CPU models printed Markdown pipes. All ten received the same text point.
+
+#grid(columns: (1fr, 1fr), column-gutter: 3mm,
+  [#supp[*Freq CPU · printed PDF excerpt*]
+   | Name | Age | City | |——|—|——| | Alice | 18 | London | …],
+  [#supp[*Freq B · native table, re-set*]
+   #ltable(columns: 3, vcol: none, zebra: false, size: 7.8pt,
+     [Name], [Age], [City], [Alice], [25], [London], [Bob], [30], [Paris])],
+)
+
+- *\#53 · Temperature conversion.* Freq B’s native conversion table passed the structure check. Its PDF reads *K = (C + 42.0) #symglyph[×] 1.67*.
+  #ex[- At 0 °C, that rule gives 70.14 K. The correct value is 273.15 K.]
+- *\#25 and \#47 · Drawings.* The red rectangle and full-width line were the only exact reference matches for intact and each of seven recoveries, ignoring whitespace. Both scored zero for text.
+- *\#23 · Budget table.* Freq B and TIE B earned a text point by repeating “Dr.” hundreds of times. Neither built the budget table.
+#tint[*Proposed Halo verifier:* (1) Does it compile? (2) Did the requested table or graphic render? (3) Are the specified values and formulas correct?]
+][
+#sec[Can reference loss pick the winner?]
+#ltable(columns: (68%, auto),
+  [Run B selection rule], [PDF text / 100],
+  [Lowest reference NLL per prompt], [*29*],
+  [Always use Freq-40], [*32*],
+  [Any of the three arms passed], [*47*],
+)
+- The lowest-loss choice needs the gold answer. Its 29 passes equal the expectation from choosing uniformly. The union of 47 needs the grader’s verdict.
+- *Paired text wins–losses.* Freq vs. TIE: 14–12 ($p = 0.845$); vs. Goodfire: 15–8 ($p = 0.210$).
+  - Exact two-sided tests on disagreements. One seed and one holdout do not establish an architecture ranking.
+- *Reference overlap.* Prompts were disjoint from training. Two answers shared training prefixes; all ten runs failed both.
+  - \#60: same 1,665-token Gantt source; 922 tokens presented
+  - \#69: 560-token shared prefix
+- *Sensitivity.* Exclude those two, three broken references (\#18, \#42, \#90) and five TIE-bias prompts. On the remaining 90, Freq / Goodfire / TIE earned *30 / 22 / 28* text passes.
+]
+
+#sec[Systems, routing & replay]
+#supp[*CPU generation:* intact / Freq / Goodfire: 7.84 / 7.81 / 7.83 tok/s. On nine prompts where all generated 1,024 tokens: medians of 129.6 / 129.5 / 130.1 s. \
+*CPU vs. GPU:* loss ranks $rho approx 0.999$; 38/50 greedy answers differed per pruned model. *TIE, 384 → B:* teacher-forced sibling routes 2.800% → 2.685%; text passes 23 → 30. \
+*Full audit:* #link("https://github.com/krymzonn/qwen36-prune-typst/blob/master/outcomes/holdout-audit-2026-12-01.md")[#underline[outcomes/holdout-audit-2026-12-01.md]]. Ten full runs of 100, plus three unrecovered GPU controls of 50. \
+*Replay without weights:* `python3 scripts/09_audit_holdout.py --tokenizer /models/qwen3.6`]

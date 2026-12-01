@@ -2,39 +2,46 @@
 
 I kept 40 of 256 routed experts per layer in the text tower of [Qwen3.6-35B-A3B](https://huggingface.co/Qwen/Qwen3.6-35B-A3B), then fine-tuned the pruned model in BF16 on one AMD RX 7900 XTX (24 GB). The test: give the model a document request, compile its generated Typst, and check the PDF for text.
 
-**On the same 100 held-out prompts, changing the training data made the largest measured difference in the original five runs.** At a 384-token training window, changing expert selection or sharing gave 21–23 PDFs with extractable text. On the original frequency-pruned checkpoint, a longer training window raised that count from 22 to 26; training on bare Typst instead of code wrapped in commentary raised it to **32**. Extractable text is a useful minimum check. It does not establish that a document looks right or answers the prompt.
+**All three pruned models produced more PDFs with text after training on longer, bare Typst targets.** On the same 100 held-out prompts, the three models scored **21–23** text passes with the original 384-token recipe and **25–32** with the 1,024-token bare Typst recipe (Run B). Freq-40 also had an intermediate run: extending its training window raised its count from 22 to 26; removing the commentary around the Typst raised it to 32. A text pass alone says little about whether the requested document rendered correctly.
 
 ## Research note (29 November) and addendum (1 December 2026)
 
-| Page 1 — Results, failure audit & grader | Page 2 — Pruning, EXPERT-TIE & compute |
-| :---: | :---: |
-| [![Research note page 1](outcomes/qwen36-typst-page-1.png)](outcomes/qwen36-typst-screen.pdf) | [![Research note page 2](outcomes/qwen36-typst-page-2.png)](outcomes/qwen36-typst-screen.pdf) |
+| Page 1 — Results & grader | Page 2 — Pruning, TIE & compute | Page 3 — Audit & intact baseline |
+| :---: | :---: | :---: |
+| [![Research note page 1](outcomes/qwen36-typst-page-1.png)](outcomes/qwen36-typst-screen.pdf#page=1) | [![Research note page 2](outcomes/qwen36-typst-page-2.png)](outcomes/qwen36-typst-screen.pdf#page=2) | [![Addendum page 3](outcomes/qwen36-typst-page-3.png)](outcomes/qwen36-typst-screen.pdf#page=3) |
 
-[Download 3-page PDF (screen)](outcomes/qwen36-typst-screen.pdf) · [Download 3-page PDF (600 DPI laser print)](outcomes/qwen36-typst-print.pdf) · [29 November abstract & conclusions](outcomes/summary.md) · [Typst source and figure scripts](outcomes/src/)
+[Download 3-page PDF (screen)](outcomes/qwen36-typst-screen.pdf) · [Download 3-page PDF (600 DPI laser print)](outcomes/qwen36-typst-print.pdf) · [Full 1 December holdout audit](outcomes/holdout-audit-2026-12-01.md) · [29 November abstract & conclusions](outcomes/summary.md) · [Typst source and figure scripts](outcomes/src/)
 
 ### Page 3 addendum — Holdout audit & intact baseline
 
-On 32 requests that mentioned tables and had a native Typst table in the compiled reference, the intact CPU model produced a native table on **1**; unrecovered Freq-40 and Goodfire-Div-40 on **0 each**. After Run B, Freq-40 produced one on **13**, Goodfire-Div-40 on **11**, and EXPERT-TIE on **10**. On prompt #41 all ten configurations earned a text point, even when the PDF just printed Markdown pipes. On #53, recovered Freq built a native table but gave the wrong Celsius-to-kelvin formula.
-
-[Page 3 preview (PNG)](outcomes/qwen36-typst-page-3.png) · [Full holdout audit: ten configurations, length splits & overlap checks](outcomes/holdout-audit-2026-12-01.md) · [Replay the 1,150 saved grades without model weights](scripts/09_audit_holdout.py)
+- **Intact baseline and Run B.** The intact 35B model had the lowest reference loss (**0.750**), yet only **4/100** outputs compiled and **2/100** yielded PDF text. In Run B, Freq-40, Goodfire-Div-40 and EXPERT-TIE earned **32, 25 and 30** text passes, respectively.
+- **Native tables.** On the 32 table requests with a native table in the compiled reference, neither pruned CPU baseline built one; the three Run B models did so on **13, 11 and 10**. On #41, printed Markdown pipes earned the same text point as a real table. On #53, Freq-40 built the table but printed the wrong formula: `K = (C + 42.0) × 1.67`.
+- **Longer references and model choice.** From 384-token training to Run B, Freq-40 gained nine text passes on the 54 long references and one on the 46 short ones. Picking the Run B model with the lowest loss on each reference gave **29/100** passes (the expectation for uniform random choice); always using Freq-40 gave **32**. At least one model passed on **47** prompts.
 
 ---
 
 ## Results on 100 matched prompts
 
-The five original recovery runs used the same 767 training rows, 500 optimizer steps, and a generation cap of 1,024 new tokens. The numbers 384 and 1,024 below are **training** limits for prompt and completion together. Reference loss is the token-weighted mean negative log-likelihood of the held-out reference completions (up to 512 reference tokens per prompt).
+The first three rows are CPU baselines; the remaining seven are GPU recoveries. All ten had a generation cap of 1,024 new tokens. In the recipe names, 384 and 1,024 are **training** limits for prompt and completion together. Reference loss is mean negative log-likelihood weighted over 43,535 reference tokens (up to 512 per prompt). The last column counts documents containing a native table among the 32 table requests whose compiled reference contained one.
 
-| Recovery run | Compiled | Nonempty render | Hit token cap ↓ | Reference loss ↓ |
-| :--- | :---: | :---: | :---: | :---: |
-| Freq-40, 384 original (baseline) | 24 | 22 | 53 | 0.960 |
-| Goodfire-Div-40, 384 original | 23 | 21 | 46 | 0.954 |
-| EXPERT-TIE, 384 original | 25 | 23 | 44 | 0.961 |
-| **Run A:** Freq-40, 1,024 original | 28 | 26 | 48 | **0.855** |
-| **Run B:** Freq-40, 1,024 bare Typst | **34** | **32** | **42** | 0.941 |
+| Model / recipe | Compiled / 100 | Text / 100 | Hit cap / 100 | Reference loss ↓ | Native table / 32 |
+|---|---:|---:|---:|---:|---:|
+| Intact, CPU | 4 | 2 | 55 | **0.750** | 1 |
+| Freq-40, unrecovered, CPU | **43** | 21 | 23 | 1.482 | 0 |
+| Goodfire-Div-40, unrecovered, CPU | 30 | 26 | 38 | 1.505 | 0 |
+| Freq-40, 384 original, GPU | 24 | 22 | 53 | 0.960 | 11 |
+| Goodfire-Div-40, 384 original, GPU | 23 | 21 | 46 | 0.954 | 10 |
+| EXPERT-TIE, 384 original, GPU | 25 | 23 | 44 | 0.961 | 8 |
+| Freq-40 A, 1,024 original, GPU | 28 | 26 | 48 | 0.855 | 9 |
+| Freq-40 B, 1,024 bare, GPU | 34 | **32** | 42 | 0.941 | **13** |
+| Goodfire-Div-40 B, 1,024 bare, GPU | 27 | 25 | 41 | 0.946 | 11 |
+| EXPERT-TIE B, 1,024 bare, GPU | 32 | 30 | 43 | 0.938 | 10 |
 
-Run B gained nonempty renders on 16 prompts where baseline failed, and lost six where baseline had rendered text: **a net gain of ten**. Of B's 42 outputs that hit the generation cap, four still rendered text.
+Compared with its own 384-token run, Freq-40 B gained text passes on 16 prompts and lost them on six: **a net gain of ten**. Of its 42 outputs that hit the generation cap, four still rendered text.
 
-### Where the failures went
+### Where the failures went in the five November runs
+
+These five recoveries used the same 767 training rows and 500 optimizer steps.
 
 | Recovery run | Nonempty render | Capped failure: repeat flagged | Capped failure: unclassified | Uncapped compile error | Compiled, no text |
 | :--- | :---: | :---: | :---: | :---: | :---: |
@@ -60,7 +67,7 @@ On the first 50 paired prompts, 384-token recovery lowered reference loss from a
 
 At 384 tokens, **553 rows lost their ending**. Run A kept the original rows and formatting but exposed more document content as well as more endings; it does not isolate the effect of EOS alone. The system prompt also requested *only Typst source*, yet **753 targets still had words outside a Typst fence** after the original cleanup. Run B extracted the document body while preserving code examples inside it. None of the 767 rows were dropped: before truncation, 741 extracted targets compiled and 727 rendered text. [Cohort and token counts](results/context-preflight.json) · [Reference compile audit](results/bare-target-compile-audit.json)
 
-Among the original five recoveries, Run A predicted the original references best (**0.855** loss). Freq-40 Run B had higher loss (**0.941**) against those same references, but yielded six more compiles and six more nonempty renders. For this task, likelihood and compilation measure different things.
+Among the seven GPU recoveries, Run A predicted the original references best (**0.855** loss). Freq-40 Run B had higher loss (**0.941**) against those same references, but yielded six more compiles and six more nonempty renders. For this task, likelihood and compilation measure different things.
 
 ## Which experts survived, and which were used?
 
@@ -68,7 +75,7 @@ Among the original five recoveries, Run A predicted the original references best
 - **Goodfire-Div-40:** Combine Typst frequency with technical keywords from expert descriptors, then use maximal marginal relevance to discourage similar router rows. This replaced **374 of 1,600 slots (23.4%)** at the same parameter count. [Selected expert IDs](results/goodfire_div40_selection.json) · [Which experts changed](results/goodfire_div40_diff.md)
 - **EXPERT-TIE:** Start with the exact Freq-40 experts. In layers 4–35, four consecutive layers share a pool of 160 experts. Each layer retains its own router, initialized with all four sets of keys and a −2.5 bias on sibling slots. Expert storage is shared; expanded routers add 7.87M parameters (~15 MiB in BF16). On 25 identical teacher-forced inputs, GPU-measured sibling borrowing went from **2.62% to 2.80%** after recovery. [Per-block measurements](results/experttie_borrowing.json)
 
-Across these three 384-token runs, 15 prompts rendered text with all three models and 30 with at least one (an *oracle union*). Run B rendered text on 17 of those 30 prompts plus 15 others. The output counts conceal real differences in which prompts worked.
+Across these three 384-token runs, 15 prompts rendered text with all three models and 30 with at least one (an *oracle union*). Freq-40 Run B rendered text on 17 of those 30 prompts plus 15 others. The output counts conceal real differences in which prompts worked.
 
 The modest change in overall borrowing hides shifts between individual experts. Below are the largest absolute changes in sibling assignments in the [CPU replay](results/experttie-borrowed-experts-cpu.json), summed across borrowing layers. Labels describe the donor expert; these counts do not attribute document quality to an expert.
 
@@ -88,7 +95,7 @@ The modest change in overall borrowing hides shifts between individual experts. 
 
 **Rerun the model.** The measured setup used a Threadripper 7960X with 128 GB RAM for profiling and surgery, and an RX 7900 XTX for training and evaluation. The container used Python 3.12, PyTorch 2.15 / ROCm 10.2, Transformers 5.24.1, PEFT 0.22.0, TRL 1.19.0, Accelerate 1.16.0, Datasets 5.2.0, Typst 0.15.1 and Poppler's `pdftotext`. Mount the repo at `/workspace`, the original BF16 snapshot at `/models/qwen3.6` (read-only), and a writable volume at `/artifacts` for profiles, pruned weights, and adapters. The dataset loaders use pinned revisions. See the [original experiment plan and environment mounts](PRIMER.md).
 
-For example, to reproduce the best-rendering run from the original checkpoint on a fresh artifact volume:
+To reproduce Freq-40 Run B, which earned the most PDF text passes on this holdout, start from the original checkpoint on a fresh artifact volume:
 
 ```bash
 cd /workspace
@@ -116,6 +123,12 @@ podman --root /opt/halo-sprint/podman exec -d -w /workspace halo-rocm bash scrip
 The launcher evaluates `/models/qwen3.6` with 24 OpenMP threads and the same 1,024-token generation cap. It runs the 25 + 25 + 50 `clean-v1` slices, checking each saved report's settings, ordered prompt keys, and reference-token counts against Freq-40 Run B. Rerunning the command reuses complete matching slices. Follow `logs/intact-bf16-cpu-queue.log` from the repo root; the three reports are written under `results/intact-bf16-cpu-clean-v1*.json`.
 
 Append `--compare-pruning` to the same command to evaluate unrecovered Freq-40 and Goodfire-Div-40 sequentially on CPU. This uses their existing pruned checkpoints without adapters and the same 100 prompts as the intact baseline. Progress goes to `logs/compare-pruning-cpu-queue.log`.
+
+**Replay the 1 December audit without weights.** Run the [holdout audit](scripts/09_audit_holdout.py) from the repo root in the documented environment. It uses the tokenizer, pinned dataset and saved outputs to reproduce all 1,150 compile/text grades, query native tables, and check reference lengths, model selection and training-prefix overlap.
+
+```bash
+python3 scripts/09_audit_holdout.py --tokenizer /models/qwen3.6
+```
 
 Recomputing descriptor-guided selection or its labeled borrowing replay requires a separately obtained `qwen-experts.json` at `extra-sources/qwen-experts.json`. The CSV is not used. The saved-results audit and recovery from an existing pruned checkpoint do not need either file.
 

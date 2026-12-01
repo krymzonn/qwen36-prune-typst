@@ -471,10 +471,21 @@
 #pagebreak()
 
 #sec(tag: "ADDENDUM · 1 DEC 2026")[#text(size: 14.5pt)[Holdout Audit & Intact Baseline]]
-#runin[Recovery restored native Typst tables][On 32 table requests, neither unrecovered CPU model built a native table. Run B did so on 13 prompts for Freq-40, 11 for Goodfire-Div-40 and 10 for EXPERT-TIE. Across all 100 prompts, their PDFs yielded text on 32, 25 and 30 respectively. Most net gains over 384-token training came on longer references.]
-#supp[*Holdout:* 25 + 25 + 50 matched prompts; greedy BF16, thinking off. Of the 100 full reference documents, 97 compiled and 95 yielded non-whitespace PDF text.]
+#block(above: 10pt, below: 11pt, grid(
+  columns: (119mm, 1fr), column-gutter: 5.5mm, align: (left + top, right + horizon),
+  [
+    #set par(justify: true)
+    A PDF can pass the text check even when the requested table is missing. On the 32 table requests whose compiled reference contained one, neither pruned CPU baseline built a native Typst table. In Run B, Freq-40 did so on 13 of those requests, Goodfire-Div-40 on 11 and EXPERT-TIE on 10.
 
-#sec(tag: "1,150 outputs regraded")[Ten configurations on the same 100 prompts]
+    Across all 100 prompts, these runs earned 32, 25 and 30 text passes, respectively. Most of their net gains over 384-token training came on longer references. The intact model had the lowest reference loss but only two text passes.
+
+    Each run used the same batches of 25, 25 and 50 prompts, with greedy BF16 decoding and thinking turned off. Of the 100 reference documents, 97 compiled and 95 yielded non-whitespace PDF text.
+  ],
+  fig(image("qwen36-typst-loss-text-20261201.svg", width: 100%,
+    alt: "One point per row of the table below: token-weighted reference NLL versus PDF text passes out of 100. The intact CPU model has the lowest loss (0.750) and two passes; Freq-40 B has the most passes (32) at 0.941. Open circles are CPU baselines; filled circles are GPU recoveries.")),
+))
+
+#sec(tag: "1,000 + 150 GPU controls regraded")[Ten configurations on the same 100 prompts]
 #ltable(columns: (39%, 13%, 11%, 11%, 13%, auto),
   [Model / recipe], [Compiled / 100], [Text / 100], [Cap / 100], [Ref NLL ↓], [Native table / 32],
   [Intact 35B · CPU], [4], [2], [55], [*0.750*], [1],
@@ -485,15 +496,15 @@
   [EXPERT-TIE · 384 original], [25], [23], [44], [0.961], [8],
   [A · Freq-40 · 1,024 original], [28], [26], [48], [0.855], [9],
   [*B · Freq-40* · 1,024 bare], [34], [*32*], [42], [0.941], [*13*],
-  [*B · Goodfire-Div-40* · 1,024 bare], [27], [*25*], [41], [0.946], [*11*],
-  [*B · EXPERT-TIE* · 1,024 bare], [32], [*30*], [43], [0.938], [*10*],
+  [*B · Goodfire-Div-40* · 1,024 bare], [27], [25], [41], [0.946], [11],
+  [*B · EXPERT-TIE* · 1,024 bare], [32], [30], [43], [0.938], [10],
 )
 #note[Of Freq CPU’s 43 compiles, 10 were empty and 12 contained only thinking tags. Intact: 41/45 uncapped answers failed. Seven recoveries on GPU; 1,024-new-token cap; NLL over 43,535 reference tokens.]
 
 #sec[What the text score conceals]
 #fig(image("qwen36-typst-holdout-20261201.svg", width: 100%, alt: "A: text versus native-table passes out of 32. Intact CPU 1/1; unrecovered Freq 8/0, Div 10/0; Run B Freq 15/13, Div 11/11, TIE 12/10. B: short versus long reference groups. Freq text passes across 384, A, B: short 18,19,19; long 4,7,13. Div 384 to B: short 20 to 18, long 1 to 7. TIE: short 19 to 19, long 4 to 11."),
   caption: grid(columns: (1fr, 1fr), column-gutter: 4mm,
-    [A: 32 prompts mentioned tables and had one in the compiled reference. None supplied a `#table(` call. Intact wrote one on 18 prompts; only one document passed `query(table).len() > 0`.],
+    [A: 32 prompts mentioned tables and had one in the compiled reference. None supplied a `#table(...)` call. Intact wrote one on 18 prompts; only one document passed `query(table).len() > 0`.],
     [B: split by the full bare reference in tokens. Freq’s short-reference passes went 18→19→19; long-reference passes went 4→7→13. All six net gains from original targets (A) to bare Typst (B) came in the long group.]),
 )
 #tint[*Same GPU, before recovery → Run B.* Freq / Goodfire / TIE: text per 50 prompts, 13→13 / 13→15 / 15→15; native tables per 13 table requests, 0→4 / 0→5 / 0→5.]
@@ -502,13 +513,13 @@
 #sec[Did the requested element render?]
 - *\#41 · Three-column table.* Intact and all recovered models built a table. Both unrecovered CPU models printed Markdown pipes. All ten received the same text point.
 
-#grid(columns: (1fr, 1fr), column-gutter: 3mm,
+#block(above: 6pt, below: 6pt)[#grid(columns: (1fr, 1fr), column-gutter: 3mm,
   [#supp[*Freq CPU · printed PDF excerpt*]
    | Name | Age | City | |——|—|——| | Alice | 18 | London | …],
   [#supp[*Freq B · native table, re-set*]
    #ltable(columns: 3, vcol: none, zebra: false, size: 7.8pt,
      [Name], [Age], [City], [Alice], [25], [London], [Bob], [30], [Paris])],
-)
+)]
 
 - *\#53 · Temperature conversion.* Freq B’s native conversion table passed the structure check. Its PDF reads *K = (C + 42.0) #symglyph[×] 1.67*.
   #ex[- At 0 °C, that rule gives 70.14 K. The correct value is 273.15 K.]
